@@ -1297,23 +1297,25 @@
         }
 
         /* ---------- コピー ---------- */
+        var GAME_URL="https://gamefun1226.github.io/onigiri-game/";
         function shareText(){
           var r=lastResult; if(!r) return "";
+          var tail="\n▶︎遊ぶ："+GAME_URL+"\n#おにぎり職人 #ブラウザゲーム";
           if(r.fail){
             var stars=""; for(var i=0;i<r.rarity;i++) stars+="★";
-            return "おにぎり職人で総合"+r.total+"点…『"+r.failName+"』（失敗レア度"+stars+"）が爆誕した。具は「"+gu.name+"」。これはリベンジ案件。 #おにぎり職人";
+            return "おにぎり職人で総合"+r.total+"点…『"+r.failName+"』（失敗レア度"+stars+"）が爆誕した。具は「"+gu.name+"」。これはリベンジ案件。"+tail;
           }
           if(r.total>=100){
-            var t="おにぎり職人で100点満点！称号『国宝級おにぎり職人』に到達した。具は「"+gu.name+"」、握り誤差"+fmt2(Math.abs(r.errSec))+"秒、海苔は中央から"+Math.round(Math.abs(r.noriPx))+"px。全国に自慢できるやつ。 #おにぎり職人";
+            var t="おにぎり職人で100点満点！称号『国宝級おにぎり職人』に到達した。具は「"+gu.name+"」、握り誤差"+fmt2(Math.abs(r.errSec))+"秒、海苔は中央から"+Math.round(Math.abs(r.noriPx))+"px。全国に自慢できるやつ。";
             if(r.firstBonus) t+="（初回特別判定での達成）";
-            return t;
+            return t+tail;
           }
           if(r.near){
-            return "おにぎり職人で"+r.total+"点でした。"+r.near.short+"。悔しいので、もう1回握ります。具は「"+gu.name+"」。 #おにぎり職人";
+            return "おにぎり職人で"+r.total+"点でした。"+r.near.short+"。悔しいので、もう1回握ります。具は「"+gu.name+"」。"+tail;
           }
-          if(r.total>=90) return "おにぎり職人で総合"+r.total+"点、称号『名人』を取った！具は「"+gu.name+"」。現在"+streak+"連勝中、あと少しで100点が見えてきた。 #おにぎり職人";
-          if(r.total>=75) return "おにぎり職人で総合"+r.total+"点、称号『職人』！具は「"+gu.name+"」。ベストの握りは具ごとに固定だから、体で覚えて攻略中。 #おにぎり職人";
-          return "おにぎり職人で総合"+r.total+"点、称号『"+r.title+"』だった。具は「"+gu.name+"」。握り誤差は"+fmt2(Math.abs(r.errSec))+"秒。感覚、つかめてきた。 #おにぎり職人";
+          if(r.total>=90) return "おにぎり職人で総合"+r.total+"点、称号『名人』を取った！具は「"+gu.name+"」。現在"+streak+"連勝中、あと少しで100点が見えてきた。"+tail;
+          if(r.total>=75) return "おにぎり職人で総合"+r.total+"点、称号『職人』！具は「"+gu.name+"」。ベストの握りは具ごとに固定だから、体で覚えて攻略中。"+tail;
+          return "おにぎり職人で総合"+r.total+"点、称号『"+r.title+"』だった。具は「"+gu.name+"」。握り誤差は"+fmt2(Math.abs(r.errSec))+"秒。感覚、つかめてきた。"+tail;
         }
         copyBtn.addEventListener("click", function(){
           var text=shareText();
