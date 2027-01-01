@@ -348,25 +348,6 @@
       }
       .howto-details-body b{color:#ffeec4;font-weight:800}
       .foot{text-align:center;color:#a68d64;font-size:11px;margin-top:14px;letter-spacing:.06em}
-
-      /* Xフォロー（ページ最下部に1か所だけ） */
-      .follow-box{
-        margin-top:22px;text-align:center;
-        background:rgba(0,0,0,.30);border:1px solid rgba(255,235,200,.20);
-        border-radius:16px;padding:16px 15px 15px;
-      }
-      .follow-text{
-        margin:0 0 12px;font-size:14.5px;line-height:1.7;font-weight:700;color:#ecdcbc;
-      }
-      .follow-btn{
-        display:inline-flex;align-items:center;justify-content:center;gap:8px;
-        min-height:48px;padding:10px 26px;border-radius:999px;
-        background:#14171c;color:#fff;text-decoration:none;
-        font-size:15.5px;font-weight:800;letter-spacing:.04em;
-        border:1px solid rgba(255,255,255,.22);
-        box-shadow:0 4px 12px rgba(0,0,0,.35);
-      }
-      .follow-btn:active{transform:translateY(2px)}
       /* 音ボタン（全画面共通・右上固定） */
       .sound-toggle{
         position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:60;
@@ -625,10 +606,6 @@
             <p class="hd-row"><span class="hd-label">職人ランクの順番</span>初級 → 中級 → 上級 → 匠 → 名人 → 伝説</p>
           </div>
         </details>
-      </section>
-      <section class="follow-box" aria-label="Xでフォロー">
-        <p class="follow-text">新作ができたら、Xでいち早くお知らせします</p>
-        <a class="follow-btn" href="https://x.com/Gamefun1226" target="_blank" rel="noopener noreferrer">店主をフォローする</a>
       </section>
       <p class="foot">登録なし ・ 開いてすぐ遊べます</p>
     </div>
@@ -1433,22 +1410,22 @@
         var GAME_URL="https://gamefun1226.github.io/onigiri-game/";
         function shareText(){
           var r=lastResult; if(!r) return "";
-          var tail="\n\n▶︎遊ぶ："+GAME_URL+"\n#おにぎり職人 #ブラウザゲーム";
+          var tail="\n▶︎遊ぶ："+GAME_URL+"\n#おにぎり職人 #ブラウザゲーム";
           if(r.fail){
             var stars=""; for(var i=0;i<r.rarity;i++) stars+="★";
-            return "おにぎり職人で総合"+r.total+"点…『"+r.failName+"』（失敗レア度"+stars+"）が爆誕した。\n具は「"+gu.name+"」。\nこれはリベンジ案件。"+tail;
+            return "おにぎり職人で総合"+r.total+"点…『"+r.failName+"』（失敗レア度"+stars+"）が爆誕した。具は「"+gu.name+"」。これはリベンジ案件。"+tail;
           }
           if(r.total>=100){
-            var t="おにぎり職人で100点満点！\n称号『国宝級おにぎり職人』に到達した。\n具は「"+gu.name+"」、握り誤差"+fmt2(Math.abs(r.errSec))+"秒、海苔は中央から"+Math.round(Math.abs(r.noriPx))+"px。\n全国に自慢できるやつ。";
+            var t="おにぎり職人で100点満点！称号『国宝級おにぎり職人』に到達した。具は「"+gu.name+"」、握り誤差"+fmt2(Math.abs(r.errSec))+"秒、海苔は中央から"+Math.round(Math.abs(r.noriPx))+"px。全国に自慢できるやつ。";
             if(r.firstBonus) t+="（初回特別判定での達成）";
             return t+tail;
           }
           if(r.near){
-            return "おにぎり職人で"+r.total+"点でした。\n"+r.near.short+"。悔しいので、もう1回握ります。\n具は「"+gu.name+"」。"+tail;
+            return "おにぎり職人で"+r.total+"点でした。"+r.near.short+"。悔しいので、もう1回握ります。具は「"+gu.name+"」。"+tail;
           }
-          if(r.total>=90) return "おにぎり職人で総合"+r.total+"点、称号『名人』を取った！\n具は「"+gu.name+"」。\n現在"+streak+"連勝中、あと少しで100点が見えてきた。"+tail;
-          if(r.total>=75) return "おにぎり職人で総合"+r.total+"点、称号『職人』！\n具は「"+gu.name+"」。\nベストの握りは具ごとに固定だから、体で覚えて攻略中。"+tail;
-          return "おにぎり職人で総合"+r.total+"点、称号『"+r.title+"』だった。\n具は「"+gu.name+"」。\n握り誤差は"+fmt2(Math.abs(r.errSec))+"秒。感覚、つかめてきた。"+tail;
+          if(r.total>=90) return "おにぎり職人で総合"+r.total+"点、称号『名人』を取った！具は「"+gu.name+"」。現在"+streak+"連勝中、あと少しで100点が見えてきた。"+tail;
+          if(r.total>=75) return "おにぎり職人で総合"+r.total+"点、称号『職人』！具は「"+gu.name+"」。ベストの握りは具ごとに固定だから、体で覚えて攻略中。"+tail;
+          return "おにぎり職人で総合"+r.total+"点、称号『"+r.title+"』だった。具は「"+gu.name+"」。握り誤差は"+fmt2(Math.abs(r.errSec))+"秒。感覚、つかめてきた。"+tail;
         }
         copyBtn.addEventListener("click", function(){
           var text=shareText();
