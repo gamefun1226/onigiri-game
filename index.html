@@ -75,7 +75,11 @@
         font-size:30px;letter-spacing:.08em;font-weight:800;
         text-shadow:0 2px 8px rgba(0,0,0,.5);
       }
-      .subtitle{text-align:center;color:#d9c39a;font-size:13px;margin:0 0 12px}
+      .subtitle{text-align:center;color:#d9c39a;font-size:13px;margin:0 0 6px}
+      .title-tagline{text-align:center;color:#ffeec4;font-size:13.5px;font-weight:700;letter-spacing:.02em;margin:0 0 12px;line-height:1.5}
+      .title-follow-wrap{text-align:center;margin-top:10px}
+      .title-follow-link{color:#d9c39a;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;display:inline-block}
+      .title-follow-link:active{color:#ffeec4}
 
       /* モード切替 */
       .mode-switch{display:flex;gap:8px;margin-bottom:10px}
@@ -349,6 +353,23 @@
       .howto-details-body b{color:#ffeec4;font-weight:800}
       .foot{text-align:center;color:#a68d64;font-size:11px;margin-top:14px;letter-spacing:.06em}
 
+      /* 結果画面のフォロー導線 */
+      .result-follow{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);text-align:center;opacity:0}
+      .result.on .result-follow{animation:resultFollowIn .45s ease .4s forwards}
+      @keyframes resultFollowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+      @media (prefers-reduced-motion: reduce){
+        .result.on .result-follow{animation:none;opacity:1}
+      }
+      .result-follow-head{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.6;letter-spacing:.02em}
+      .result.perfect .result-follow-head{color:#cbb27a}
+      .result-follow-btn{
+        display:inline-flex;align-items:center;justify-content:center;
+        width:80%;max-width:320px;min-height:46px;height:46px;padding:10px 18px;border-radius:999px;
+        background:linear-gradient(180deg,#2f436e,var(--noren));color:#fff;text-decoration:none;
+        font-size:15px;font-weight:800;letter-spacing:.04em;
+        border:1px solid rgba(255,255,255,.18);box-shadow:0 4px 12px rgba(0,0,0,.28);
+      }
+      .result-follow-btn:active{transform:translateY(2px)}
       /* Xフォロー（ページ最下部に1か所だけ） */
       .follow-box{
         margin-top:22px;text-align:center;
@@ -467,6 +488,7 @@
       <p class="shop-line">― 握りたて処 ―</p>
       <h1 class="title">おにぎり職人</h1>
       <p class="subtitle">握る長さ、海苔の位置、仕上げのリズム。腕だけで100点を狙う。</p>
+      <p class="title-tagline">タップで握るだけ。30秒で遊べる、100点は激ムズ</p>
 
       <div class="mode-switch" role="group" aria-label="モード切替">
         <button class="mode-btn active" id="modeChallenge" type="button">本番<small>記録・連勝・図鑑に残る</small></button>
@@ -537,6 +559,9 @@
         長押しで握る
         <span class="sub">短すぎるとバラける ／ 長すぎると潰れる</span>
       </button>
+      <div class="title-follow-wrap">
+        <a class="title-follow-link" id="followTitleLink" href="https://x.com/Gamefun1226" target="_blank" rel="noopener noreferrer">店主のXはこちら →</a>
+      </div>
 
       <section class="result" id="resultCard" aria-live="polite">
         <div class="result-inner">
@@ -564,6 +589,10 @@
           <div class="result-links">
             <button type="button" id="linkZukan">図鑑を見る</button>
             <button type="button" id="linkPractice">練習モードで握る</button>
+          </div>
+          <div class="result-follow" id="resultFollow">
+            <p class="result-follow-head">新作は、Xでいち早くお知らせします</p>
+            <a class="result-follow-btn" id="followResultBtn" href="https://x.com/Gamefun1226" target="_blank" rel="noopener noreferrer">店主をフォローする</a>
           </div>
         </div>
       </section>
@@ -627,8 +656,8 @@
         </details>
       </section>
       <section class="follow-box" aria-label="Xでフォロー">
-        <p class="follow-text">新作ができたら、Xでいち早くお知らせします</p>
-        <a class="follow-btn" href="https://x.com/Gamefun1226" target="_blank" rel="noopener noreferrer">店主をフォローする</a>
+        <p class="follow-text">次の新作も、Xで先にのぞけます</p>
+        <a class="follow-btn" id="followFooterBtn" href="https://x.com/Gamefun1226" target="_blank" rel="noopener noreferrer">Xで新作をフォローする</a>
       </section>
       <p class="foot">登録なし ・ 開いてすぐ遊べます</p>
     </div>
@@ -662,6 +691,7 @@
             soundToggle=$("soundToggle"), stickyBar=$("stickyBar"),
             shareXBtn=$("shareXBtn"), linkZukan=$("linkZukan"), linkPractice=$("linkPractice"),
             fanfareSkip=$("fanfareSkip"),
+            followResultBtn=$("followResultBtn"), followTitleLink=$("followTitleLink"), followFooterBtn=$("followFooterBtn"),
             modeChallengeBtn=$("modeChallenge"), modePracticeBtn=$("modePractice");
 
         var GUS=[
@@ -1479,6 +1509,9 @@
           var text=shareText(); if(!text) return;
           window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text), "_blank", "noopener");
         });
+        if(followResultBtn) followResultBtn.addEventListener("click", function(){ trackGC("follow-result", "フォロー（結果画面）"); });
+        if(followTitleLink) followTitleLink.addEventListener("click", function(){ trackGC("follow-title", "フォロー（タイトル画面）"); });
+        if(followFooterBtn) followFooterBtn.addEventListener("click", function(){ trackGC("follow-footer", "フォロー（最下部）"); });
         linkZukan.addEventListener("click", function(){
           var z=$("zukanSection");
           if(z) z.scrollIntoView({behavior:"smooth", block:"start"});
