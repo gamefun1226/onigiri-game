@@ -1,0 +1,1715 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>おにぎり職人</title>
+    <style>
+      button, [role="button"] { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#2b1d16;
+        --bg-grad:#3a2718;
+        --wood:#8a5a33;
+        --wood-dark:#6e4525;
+        --wood-light:#a97a4b;
+        --noren:#26355e;
+        --noren-dark:#1b2745;
+        --paper:#fffaf0;
+        --paper-2:#fdf3df;
+        --ink:#2e2118;
+        --ink-soft:#6d5b4a;
+        --accent:#c0392b;
+        --accent-2:#e67e22;
+        --gold:#d9a441;
+        --line:#e5d5bd;
+        --good:#2e7d4f;
+        --card-shadow:0 10px 30px rgba(0,0,0,.35);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#17100b;
+          --bg-grad:#241610;
+          --paper:#2e2119;
+          --paper-2:#38281d;
+          --ink:#f5e9d5;
+          --ink-soft:#c9ae8d;
+          --line:#54402c;
+          --card-shadow:0 10px 30px rgba(0,0,0,.6);
+        }
+      }
+      *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+        background:
+          radial-gradient(1200px 500px at 50% -10%, var(--bg-grad), transparent 60%),
+          var(--bg);
+        color:var(--ink);
+        min-height:100vh;
+      }
+      .wrap{max-width:480px;margin:0 auto;padding:0 14px 28px}
+
+      /* 暖簾 */
+      .noren{display:flex;gap:4px;justify-content:center;padding:0 6px}
+      .noren .panel{
+        flex:1;max-width:104px;height:86px;
+        background:linear-gradient(180deg,var(--noren),var(--noren-dark));
+        border-radius:0 0 10px 10px;
+        display:flex;align-items:center;justify-content:center;
+        color:#f7efdc;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+        font-size:30px;font-weight:700;
+        box-shadow:0 4px 10px rgba(0,0,0,.35);
+        position:relative;
+      }
+      .noren .panel::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:rgba(255,255,255,.14)}
+      .noren-bar{height:10px;background:linear-gradient(180deg,var(--wood-light),var(--wood-dark));border-radius:0 0 4px 4px;margin:0 2px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+      .shop-line{text-align:center;color:#e8d9bd;font-size:12.5px;letter-spacing:.14em;margin:10px 0 2px}
+      h1.title{
+        text-align:center;margin:2px 0 4px;color:#fdf6e3;
+        font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+        font-size:30px;letter-spacing:.08em;font-weight:800;
+        text-shadow:0 2px 8px rgba(0,0,0,.5);
+      }
+      .subtitle{text-align:center;color:#d9c39a;font-size:13px;margin:0 0 6px}
+      .title-tagline{text-align:center;color:#ffeec4;font-size:13.5px;font-weight:700;letter-spacing:.02em;margin:0 0 12px;line-height:1.5}
+      .title-follow-wrap{text-align:center;margin-top:10px}
+      .title-follow-link{color:#d9c39a;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;display:inline-block}
+      .title-follow-link:active{color:#ffeec4}
+
+      /* モード切替 */
+      .mode-switch{display:flex;gap:8px;margin-bottom:10px}
+      .mode-btn{
+        flex:1;border-radius:12px;min-height:46px;cursor:pointer;padding:8px 10px;
+        border:1px solid rgba(255,235,200,.35);background:rgba(0,0,0,.3);color:#e8d9bd;
+        font-size:14.5px;font-weight:800;letter-spacing:.04em;
+      }
+      .mode-btn small{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:1px}
+      .mode-btn.active{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:var(--card-shadow)}
+      .mode-btn.active small{color:var(--ink-soft);opacity:1}
+
+      /* 具バー */
+      .gu-bar{
+        display:flex;align-items:center;justify-content:space-between;gap:10px;
+        background:var(--paper);border:1px solid var(--line);border-radius:14px;
+        padding:10px 14px;box-shadow:var(--card-shadow);
+      }
+      .gu-left{display:flex;align-items:center;gap:10px;min-width:0}
+      .gu-dot{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid rgba(0,0,0,.08)}
+      .gu-label{font-size:11px;color:var(--ink-soft);letter-spacing:.08em}
+      .gu-name{font-size:19px;font-weight:800;line-height:1.15}
+      .gu-target{font-size:12px;color:var(--accent);font-weight:800;margin-top:1px}
+      .meta{text-align:right;font-size:11.5px;color:var(--ink-soft);line-height:1.5;white-space:nowrap}
+      .meta b{color:var(--ink);font-size:13px}
+
+      /* 記録ストリップ */
+      .status-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+      .status-chip{
+        background:rgba(0,0,0,.32);border:1px solid rgba(255,235,200,.18);color:#e8d9bd;
+        border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;
+      }
+      .status-chip b{color:#ffeec4}
+
+      /* ステージ（木のカウンター） */
+      .stage{
+        margin-top:12px;border-radius:18px;position:relative;overflow:hidden;
+        background:
+          repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 64px),
+          linear-gradient(180deg,var(--wood-light),var(--wood) 55%,var(--wood-dark));
+        box-shadow:var(--card-shadow), inset 0 2px 0 rgba(255,255,255,.25);
+        height:308px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+      }
+      .stage .shelf{position:absolute;left:0;right:0;bottom:52px;height:10px;background:rgba(0,0,0,.18);filter:blur(1px)}
+      .onigiri-holder{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:250px;height:225px}
+      .onigiri-holder svg{width:100%;height:100%;display:block;overflow:visible}
+      .breathing{animation:breathe 2.6s ease-in-out infinite;transform-origin:50% 85%}
+      @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.055,.94)}}
+      @media (prefers-reduced-motion: reduce){
+        .breathing{animation:none}
+        .nori-piece{transition:none}
+        .rhythm-cue.pop{animation:none}
+      }
+      .grip-word{
+        position:absolute;left:50%;top:8px;transform:translateX(-50%) scale(.6);
+        font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:26px;color:#fff8e7;
+        text-shadow:0 2px 6px rgba(0,0,0,.45);opacity:0;pointer-events:none;white-space:nowrap;
+      }
+      .grip-word.on{opacity:1;transform:translateX(-50%) scale(1);transition:all .15s ease-out}
+      .step-badge{
+        position:absolute;top:10px;left:10px;background:rgba(20,12,6,.72);color:#ffeec4;
+        font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;letter-spacing:.05em;z-index:3;
+      }
+      /* 海苔スライダー */
+      .nori-track{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;width:230px;height:64px;display:none}
+      .nori-track.on{display:block}
+      .nori-center{position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:rgba(255,240,200,.0)}
+      .nori-piece{
+        position:absolute;top:2px;left:0;width:64px;height:60px;border-radius:7px;
+        background:linear-gradient(160deg,#2c313a,#14171c 70%);
+        box-shadow:0 4px 10px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.05);
+      }
+      .nori-piece::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.14);border-radius:4px}
+      .nori-hint{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:11px;color:#ffe9bd;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+      /* 練習ゲージ */
+      .p-gauge{position:absolute;left:16px;right:16px;bottom:12px;display:none;z-index:3}
+      .p-gauge.on{display:block}
+      .p-bar{height:14px;background:rgba(0,0,0,.4);border-radius:99px;position:relative;border:1px solid rgba(255,240,200,.25)}
+      .p-zone{position:absolute;top:0;bottom:0;background:rgba(110,225,145,.6);border-radius:99px}
+      .p-marker{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 6px rgba(0,0,0,.6)}
+      .p-text{text-align:center;color:#ffeec4;font-size:12.5px;margin-top:6px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+
+      /* 三角整形リズム */
+      .rhythm-ui{position:absolute;left:0;right:0;bottom:60px;display:none;text-align:center;z-index:3}
+      .rhythm-ui.on{display:block}
+      .rhythm-cue{
+        font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900;font-size:32px;color:#fff8e7;
+        text-shadow:0 2px 8px rgba(0,0,0,.55);min-height:42px;
+      }
+      .rhythm-cue.pop{animation:cuepop .18s ease-out}
+      @keyframes cuepop{0%{transform:scale(.65)}100%{transform:scale(1.12)}}
+      .rhythm-dots{display:flex;gap:14px;justify-content:center;margin-top:2px}
+      .r-dot{width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,238,196,.55)}
+      .r-dot.hit{background:var(--gold);border-color:#ffe9a8;box-shadow:0 0 12px rgba(217,164,65,.8)}
+      .r-dot.good{background:#3fbf6f;border-color:#eafff1}
+      .r-dot.bad{background:#d84a35;border-color:#ffd9d2}
+      .r-dot.miss{opacity:.3}
+
+      .instruction{
+        margin-top:12px;text-align:center;font-size:15.5px;font-weight:700;line-height:1.55;
+        color:#fdf3da;min-height:48px;text-shadow:0 1px 4px rgba(0,0,0,.4);padding:0 6px;
+      }
+      .instruction small{display:block;font-weight:500;font-size:12.5px;color:#d9c39a;margin-top:2px}
+
+      .main-btn{
+        display:block;width:100%;margin-top:6px;border:none;border-radius:16px;cursor:pointer;
+        min-height:60px;padding:14px 16px;
+        background:linear-gradient(180deg,#d84a35,var(--accent));
+        color:#fff;font-size:19px;font-weight:800;letter-spacing:.06em;
+        box-shadow:0 6px 16px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.3);
+        touch-action:none;user-select:none;-webkit-user-select:none;
+      }
+      .main-btn:active{transform:translateY(2px)}
+      .main-btn.nori-mode{background:linear-gradient(180deg,#31518f,#26355e)}
+      .main-btn.rhythm-mode{background:linear-gradient(180deg,#e9b64f,#b9822e);color:#2c1d02}
+      .main-btn:disabled{opacity:.55}
+      .main-btn .sub{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:2px;letter-spacing:.02em}
+
+      /* 結果カード */
+      .result{
+        display:none;margin-top:16px;background:var(--paper);border:1px solid var(--line);
+        border-radius:20px;box-shadow:var(--card-shadow);padding:18px 16px 16px;position:relative;overflow:hidden;
+      }
+      .result.on{display:block}
+      .result::before{content:"おにぎり診断";position:absolute;top:0;left:0;right:0;background:var(--noren);color:#f7efdc;
+        font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:14px;letter-spacing:.3em;text-align:center;padding:7px 0 6px}
+      .result.perfect{background:#171106;color:#f3dfae;border-color:var(--gold)}
+      .result.perfect::before{background:linear-gradient(180deg,#e9b64f,#b9822e);color:#241703}
+      .result.perfect .diag-comment{color:#cbb27a}
+      .result.perfect .diag-bar{background:#2c2110;border-color:#54401c}
+      .result.perfect .cause,.result.perfect .record-box{background:#241a0c;border-color:#54401c}
+      .result.perfect .score-num{color:#f6d47c}
+      .result.perfect .meta-note{color:#cbb27a}
+      .result-inner{padding-top:22px}
+      .result-figure{display:flex;justify-content:center}
+      .result-figure svg{width:230px;height:200px;overflow:visible}
+      .fail-name{
+        text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;
+        font-size:24px;color:var(--accent);margin:4px 0 0;
+      }
+      .rarity{text-align:center;color:var(--gold);font-size:17px;letter-spacing:.2em;margin-top:2px}
+      .rarity small{color:var(--ink-soft);font-size:11px;letter-spacing:.05em}
+      .score-row{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+      .score-num{font-size:56px;font-weight:900;line-height:1;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+      .score-num small{font-size:18px;font-weight:700;color:var(--ink-soft)}
+      .title-badge{
+        background:linear-gradient(180deg,#e9b64f,var(--gold));color:#3a2703;font-weight:900;
+        border-radius:999px;padding:8px 16px;font-size:17px;box-shadow:0 3px 8px rgba(0,0,0,.25);
+        border:1px solid rgba(0,0,0,.12);white-space:nowrap;margin-bottom:8px;
+      }
+      .title-badge.fail{background:linear-gradient(180deg,#8d8378,#6f665c);color:#fff}
+      .diff-chip{text-align:center;font-size:13px;font-weight:800;color:var(--good);margin-top:2px}
+      .diff-chip.down{color:var(--accent)}
+      .meta-note{text-align:center;font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+      .near-miss{
+        display:none;margin-top:12px;border-radius:14px;padding:12px 14px;text-align:center;
+        background:linear-gradient(180deg,#fdf3d3,#f7e3ac);border:1.5px solid var(--gold);color:#4a3205;
+      }
+      .near-miss.on{display:block}
+      .near-miss .nm-big{font-size:20px;font-weight:900;line-height:1.45}
+      .near-miss .nm-sub{font-size:12.5px;font-weight:700;margin-top:2px}
+      .diag{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:11px}
+      .diag-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
+      .diag-name{font-weight:800;font-size:14.5px}
+      .diag-score{font-weight:900;font-size:17px;white-space:nowrap}
+      .grade{display:inline-block;font-size:11px;font-weight:900;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft)}
+      .grade.S{background:linear-gradient(180deg,#e9b64f,var(--gold));color:#3a2703;border-color:rgba(0,0,0,.15)}
+      .grade.A{background:#dcefe2;color:#20603c;border-color:#bfe0cc}
+      .diag-bar{grid-column:1 / -1;height:8px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line);overflow:hidden}
+      .diag-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-2),var(--gold))}
+      .diag-fill.low{background:linear-gradient(90deg,#9a8f83,#b7ab9c)}
+      .diag-comment{grid-column:1 / -1;font-size:12.5px;color:var(--ink-soft)}
+      .cause{
+        margin-top:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+        padding:10px 12px;font-size:13.5px;line-height:1.6;
+      }
+      .cause b{color:var(--accent)}
+      .record-box{
+        margin-top:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+        padding:10px 12px;font-size:13px;line-height:1.7;
+      }
+      .record-box b{color:var(--ink)}
+      .result-btns{display:grid;gap:10px;margin-top:14px}
+      .copy-btn{
+        border:none;border-radius:14px;min-height:54px;cursor:pointer;font-size:16.5px;font-weight:800;
+        background:#14171c;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);padding:12px;
+      }
+      .copy-btn small{display:block;font-size:11.5px;font-weight:600;opacity:.75;margin-top:2px}
+      .again-btn{
+        border-radius:14px;min-height:54px;cursor:pointer;font-size:16.5px;font-weight:800;
+        background:linear-gradient(180deg,#d84a35,var(--accent));color:#fff;border:none;
+        box-shadow:0 4px 12px rgba(0,0,0,.3);padding:12px;
+      }
+
+      /* 失敗作図鑑 */
+      .zukan{
+        margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+        box-shadow:var(--card-shadow);padding:13px 14px;
+      }
+      .zukan-head{display:flex;justify-content:space-between;align-items:baseline}
+      .zukan-title{font-weight:900;font-size:15px}
+      .zukan-count{font-size:12.5px;color:var(--ink-soft);font-weight:800}
+      .zukan-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+      .zukan-chip{
+        border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;
+        background:var(--paper-2);border:1px dashed var(--line);color:var(--ink-soft);
+      }
+      .zukan-chip.got{background:linear-gradient(180deg,#3a3f47,#23262c);border:1px solid #14171c;color:#ffe9a8;border-style:solid}
+
+      .howto{
+        margin-top:22px;color:#e8d9bd;
+      }
+      .howto-title{
+        margin:0 2px 12px;font-size:19px;font-weight:900;letter-spacing:.06em;color:#ffeec4;
+        font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+      }
+      .howto-cards{display:grid;gap:10px}
+      .howto-card{
+        display:flex;gap:13px;align-items:flex-start;
+        background:rgba(0,0,0,.30);border:1px solid rgba(255,235,200,.20);
+        border-radius:16px;padding:15px 15px 14px;
+      }
+      .howto-num{
+        flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+        background:linear-gradient(180deg,#e9b64f,var(--gold));color:#2c1d02;
+        display:flex;align-items:center;justify-content:center;
+        font-size:20px;font-weight:900;line-height:1;
+        box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.5);
+      }
+      .howto-body{min-width:0}
+      .howto-body h3{
+        margin:1px 0 5px;font-size:16.5px;font-weight:900;line-height:1.35;color:#fff6dd;letter-spacing:.02em;
+      }
+      .howto-body p{
+        margin:0;font-size:14.5px;line-height:1.75;color:#ecdcbc;
+      }
+      .howto-body p b{color:#ffeec4}
+      .howto-practice{
+        margin:12px 2px 0;font-size:14px;line-height:1.75;color:#ecdcbc;
+        background:rgba(0,0,0,.22);border:1px dashed rgba(255,235,200,.28);
+        border-radius:12px;padding:11px 14px;
+      }
+      .howto-practice b{color:#ffeec4}
+      .howto-details{
+        margin-top:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,235,200,.16);
+        border-radius:14px;overflow:hidden;
+      }
+      .howto-details summary{
+        cursor:pointer;list-style:none;min-height:48px;
+        display:flex;align-items:center;justify-content:space-between;gap:10px;
+        padding:12px 15px;font-size:15px;font-weight:900;color:#ffeec4;letter-spacing:.03em;
+      }
+      .howto-details summary::-webkit-details-marker{display:none}
+      .howto-details summary::after{
+        content:"＋";flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+        border:1px solid rgba(255,235,200,.4);display:flex;align-items:center;justify-content:center;
+        font-size:15px;font-weight:900;color:#ffeec4;
+      }
+      .howto-details[open] summary::after{content:"－"}
+      .howto-details summary:active{background:rgba(255,235,200,.06)}
+      .howto-details-body{
+        border-top:1px dashed rgba(255,235,200,.22);
+        padding:13px 15px 15px;font-size:13.5px;line-height:1.8;color:#e2d0ab;
+      }
+      .howto-details-body .hd-row{margin:0 0 10px}
+      .howto-details-body .hd-row:last-child{margin-bottom:0}
+      .howto-details-body .hd-label{
+        display:block;font-size:12px;font-weight:900;letter-spacing:.1em;color:#c9ae8d;margin-bottom:2px;
+      }
+      .howto-details-body b{color:#ffeec4;font-weight:800}
+      .foot{text-align:center;color:#a68d64;font-size:11px;margin-top:14px;letter-spacing:.06em}
+
+      /* 結果画面のフォロー導線 */
+      .result-follow{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);text-align:center;opacity:0}
+      .result.on .result-follow{animation:resultFollowIn .45s ease .4s forwards}
+      @keyframes resultFollowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+      @media (prefers-reduced-motion: reduce){
+        .result.on .result-follow{animation:none;opacity:1}
+      }
+      .result-follow-head{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.6;letter-spacing:.02em}
+      .result.perfect .result-follow-head{color:#cbb27a}
+      .result-follow-btn{
+        display:inline-flex;align-items:center;justify-content:center;
+        width:80%;max-width:320px;min-height:46px;height:46px;padding:10px 18px;border-radius:999px;
+        background:linear-gradient(180deg,#2f436e,var(--noren));color:#fff;text-decoration:none;
+        font-size:15px;font-weight:800;letter-spacing:.04em;
+        border:1px solid rgba(255,255,255,.18);box-shadow:0 4px 12px rgba(0,0,0,.28);
+      }
+      .result-follow-btn:active{transform:translateY(2px)}
+      /* Xフォロー（ページ最下部に1か所だけ） */
+      .follow-box{
+        margin-top:22px;text-align:center;
+        background:rgba(0,0,0,.30);border:1px solid rgba(255,235,200,.20);
+        border-radius:16px;padding:16px 15px 15px;
+      }
+      .follow-text{
+        margin:0 0 12px;font-size:14.5px;line-height:1.7;font-weight:700;color:#ecdcbc;
+      }
+      .follow-btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        min-height:48px;padding:10px 26px;border-radius:999px;
+        background:#14171c;color:#fff;text-decoration:none;
+        font-size:15.5px;font-weight:800;letter-spacing:.04em;
+        border:1px solid rgba(255,255,255,.22);
+        box-shadow:0 4px 12px rgba(0,0,0,.35);
+      }
+      .follow-btn:active{transform:translateY(2px)}
+      /* ほかのゲームへの回遊導線（最下部） */
+      .cross-box{margin-top:14px}
+      .cross-title{
+        margin:0 0 10px;text-align:center;font-size:15.5px;font-weight:900;letter-spacing:.06em;
+        color:#ffeec4;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+      }
+      .cross-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .cross-card{
+        display:block;text-decoration:none;text-align:left;
+        background:rgba(0,0,0,.30);border:1px solid rgba(255,235,200,.20);
+        border-radius:16px;padding:14px 13px 12px;color:#ecdcbc;
+      }
+      .cross-card:active{transform:translateY(2px)}
+      .cross-card .cc-emoji{display:block;font-size:26px;line-height:1.2;margin-bottom:6px}
+      .cross-card .cc-name{display:block;font-size:15.5px;font-weight:900;color:#fff6dd;letter-spacing:.02em}
+      .cross-card .cc-desc{display:block;font-size:12.5px;line-height:1.6;margin-top:3px}
+      .cross-card .cc-go{display:block;font-size:12px;font-weight:800;color:#d9c39a;margin-top:7px}
+      @media (max-width:340px){ .cross-cards{grid-template-columns:1fr} }
+      /* 結果画面の回遊リンク（控えめなテキストリンク） */
+      .result-cross{margin-top:14px;display:grid;gap:2px;justify-items:center}
+      .result-cross a{
+        color:var(--ink-soft);font-size:13.5px;font-weight:700;
+        text-decoration:underline;text-underline-offset:3px;padding:5px 4px;
+      }
+      .result.perfect .result-cross a{color:#cbb27a}
+      /* 音ボタン（全画面共通・右上固定） */
+      .sound-toggle{
+        position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:60;
+        width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,235,200,.4);
+        background:rgba(20,12,6,.78);color:#ffeec4;font-size:20px;cursor:pointer;
+        display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.45);
+      }
+      .sound-toggle.off{opacity:.65}
+
+      /* ステップ表示 */
+      .steps{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+      .step-pill{
+        flex:1;text-align:center;border-radius:999px;padding:7px 4px;font-size:12.5px;font-weight:800;
+        background:rgba(0,0,0,.32);border:1px solid rgba(255,235,200,.18);
+        color:#d9c39a;letter-spacing:.03em;transition:all .2s;
+      }
+      .step-pill.now{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:var(--card-shadow)}
+      .step-pill.done{background:rgba(46,125,79,.55);color:#eafff1;border-color:rgba(120,220,160,.4)}
+      .step-arrow{color:#a68d64;font-size:11px;flex:0 0 auto}
+
+      /* 海苔の中央ガイド */
+      .nori-center{width:4px;background:rgba(255,220,120,.9);border-radius:2px;box-shadow:0 0 8px rgba(255,210,90,.8)}
+      .nori-center::before{
+        content:"ここ！";position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+        font-size:11px;font-weight:900;color:#ffd873;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.7);
+      }
+      .nori-feedback{
+        position:absolute;left:0;right:0;bottom:128px;text-align:center;z-index:4;display:none;
+        font-size:17px;font-weight:900;color:#fff8e7;text-shadow:0 2px 6px rgba(0,0,0,.6);
+      }
+      .nori-feedback.on{display:block}
+      .rhythm-feedback{
+        text-align:center;min-height:22px;margin-top:6px;font-size:14px;font-weight:900;color:#ffd873;
+        text-shadow:0 1px 3px rgba(0,0,0,.6);
+      }
+      .r-dot.third{border-color:rgba(255,160,90,.85)}
+      .r-dot.third.hit{background:#ff9c4a;border-color:#ffd9a8;box-shadow:0 0 12px rgba(255,156,74,.85)}
+
+      /* ゲージ（本番でも表示） */
+      .p-gauge .p-best{
+        position:absolute;top:-7px;width:18px;margin-left:-9px;text-align:center;font-size:13px;color:#ffd873;
+        text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:2;
+      }
+      .p-bar.near{box-shadow:0 0 0 2px rgba(255,216,115,.85), 0 0 14px rgba(255,216,115,.55)}
+
+      /* 結果：最弱項目の強調 */
+      .diag-row.weakest .diag-name{color:var(--accent)}
+      .diag-row.weakest .diag-fill{background:linear-gradient(90deg,#c0392b,#e67e22)}
+      .diag-row.weakest .diag-comment{color:var(--accent);font-weight:700}
+      .result.perfect .diag-row.weakest .diag-name,
+      .result.perfect .diag-row.weakest .diag-comment{color:#f0b95a}
+
+      /* 結果ボタン群 */
+      .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+      .share-btn{
+        border-radius:12px;min-height:48px;cursor:pointer;font-size:14.5px;font-weight:800;padding:10px 8px;
+        background:var(--paper-2);color:var(--ink);border:1px solid var(--line);
+      }
+      .share-btn small{display:block;font-size:11px;font-weight:600;color:var(--ink-soft);margin-top:2px}
+      .result-links{display:flex;gap:18px;justify-content:center;margin-top:12px}
+      .result-links button{
+        background:none;border:none;color:var(--ink-soft);font-size:13px;font-weight:700;cursor:pointer;
+        text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:2rem;
+      }
+
+      /* 「もう一度握る」固定バー */
+      .sticky-bar{
+        position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;
+        padding:10px 5% calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px);
+        background:linear-gradient(180deg, rgba(20,12,6,0), rgba(20,12,6,.55) 45%);
+        pointer-events:none;
+      }
+      .sticky-bar.on{display:block}
+      .sticky-again{
+        pointer-events:auto;display:block;width:100%;height:62px;border:none;border-radius:16px;cursor:pointer;
+        background:linear-gradient(180deg,#e0523a,var(--accent));color:#fff;
+        font-size:20px;font-weight:900;letter-spacing:.06em;
+        box-shadow:0 8px 22px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3);
+      }
+      .sticky-again:active{transform:translateY(2px)}
+      .sticky-again:disabled{opacity:.55;transform:none}
+      body.has-sticky .wrap{padding-bottom:110px}
+      .fanfare-skip{text-align:center;font-size:11.5px;color:#cbb27a;margin-top:8px;display:none}
+      .fanfare-skip.on{display:block}
+
+      .sparkle{position:absolute;font-size:18px;pointer-events:none;animation:spark 1.1s ease-out forwards}
+      @keyframes spark{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.15)}}
+    </style>
+  </head>
+  <body>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="音のオン・オフを切り替える">🔊</button>
+    <div class="noren-bar"></div>
+    <div class="noren" aria-hidden="true">
+      <div class="panel">お</div><div class="panel">に</div><div class="panel">ぎ</div><div class="panel">り</div>
+    </div>
+
+    <div class="wrap">
+      <p class="shop-line">― 握りたて処 ―</p>
+      <h1 class="title">おにぎり職人</h1>
+      <p class="subtitle">握る長さ、海苔の位置、仕上げのリズム。腕だけで100点を狙う。</p>
+      <p class="title-tagline">タップで握るだけ。30秒で遊べる、100点は激ムズ</p>
+
+      <div class="mode-switch" role="group" aria-label="モード切替">
+        <button class="mode-btn active" id="modeChallenge" type="button">本番<small>記録・連勝・図鑑に残る</small></button>
+        <button class="mode-btn" id="modePractice" type="button">練習モード<small>ベストゾーンが見える</small></button>
+      </div>
+
+      <div class="gu-bar">
+        <div class="gu-left">
+          <div class="gu-dot" id="guDot" style="background:#f6a08c">🍙</div>
+          <div>
+            <div class="gu-label">今回の具</div>
+            <div class="gu-name" id="guName">鮭</div>
+            <div class="gu-target">ベストの握りは <span id="targetTime">0.85</span> 秒</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div><b id="playCount">1</b> 個目に挑戦中</div>
+          <div>自己ベスト <b id="bestScore">―</b></div>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <span class="status-chip">ランク <b id="rankLabel">初級</b></span>
+        <span class="status-chip">連勝 <b id="streakLabel">0</b></span>
+        <span class="status-chip">失敗作図鑑 <b id="zukanLabel">0/6</b></span>
+      </div>
+
+      <div class="steps" aria-label="手順の進み具合">
+        <span class="step-pill now" id="stepPill0">① 握り</span><span class="step-arrow">→</span>
+        <span class="step-pill" id="stepPill1">② 海苔</span><span class="step-arrow">→</span>
+        <span class="step-pill" id="stepPill2">③ 整形</span>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="step-badge" id="stepBadge">手順 1 / 3 ・ 握る</div>
+        <div class="shelf"></div>
+        <div class="grip-word" id="gripWord">ギュッ…</div>
+        <div class="onigiri-holder" id="holder"></div>
+        <div class="nori-track" id="noriTrack">
+          <div class="nori-center"></div>
+          <div class="nori-piece" id="noriPiece"></div>
+          <div class="nori-hint">▲ 中央の線に止める ▲</div>
+        </div>
+        <div class="nori-feedback" id="noriFeedback"></div>
+        <div class="rhythm-ui" id="rhythmUI">
+          <div class="rhythm-cue" id="rhythmCue">よーい…</div>
+          <div class="rhythm-dots">
+            <span class="r-dot" id="rdot0"></span><span class="r-dot" id="rdot1"></span><span class="r-dot third" id="rdot2"></span>
+          </div>
+          <div class="rhythm-feedback" id="rhythmFeedback"></div>
+        </div>
+        <div class="p-gauge" id="pGauge">
+          <div class="p-bar" id="pBar">
+            <div class="p-zone" id="pZone"></div>
+            <div class="p-best" id="pBest">★</div>
+            <div class="p-marker" id="pMarker"></div>
+          </div>
+          <div class="p-text" id="pText">ベストゾーン（緑）に止めよう</div>
+        </div>
+      </div>
+
+      <p class="instruction" id="instruction">
+        ベストは 0.85 秒。数えて、ぴったりで離そう
+        <small>下のボタンを長押しして握り、ベストの長さで離そう</small>
+      </p>
+
+      <button class="main-btn" id="mainBtn" type="button">
+        長押しで握る
+        <span class="sub">短すぎるとバラける ／ 長すぎると潰れる</span>
+      </button>
+      <div class="title-follow-wrap">
+        <a class="title-follow-link" id="followTitleLink" href="https://x.com/Gamefun1226" target="_blank" rel="noopener noreferrer">店主のXはこちら →</a>
+      </div>
+
+      <section class="result" id="resultCard" aria-live="polite">
+        <div class="result-inner">
+          <div style="text-align:center"><div class="title-badge" id="titleBadge">見習い</div></div>
+          <div class="result-figure" id="resultFigure"></div>
+          <div class="fail-name" id="failName" style="display:none"></div>
+          <div class="rarity" id="rarity" style="display:none"></div>
+          <div class="score-row">
+            <div class="score-num" style="font-size:72px"><span id="totalScore">0</span><small> 点</small></div>
+          </div>
+          <div class="fanfare-skip" id="fanfareSkip">100点の特別演出中…（「もう一度握る」ボタンで次へ進めます）</div>
+          <div class="diff-chip" id="diffChip" style="display:none"></div>
+          <div class="near-miss" id="nearMiss">
+            <div class="nm-big" id="nearMissBig"></div>
+            <div class="nm-sub" id="nearMissSub"></div>
+          </div>
+          <div class="diag" id="diagList"></div>
+          <div class="cause" id="causeBox" style="display:none"></div>
+          <div class="record-box" id="recordBox" style="display:none"></div>
+          <div class="share-row">
+            <button class="share-btn" id="shareXBtn" type="button">Xで共有<small>結果文面で投稿画面を開く</small></button>
+            <button class="share-btn" id="copyBtn" type="button">結果をコピー<small>Xに貼れる文面をコピー</small></button>
+            <button class="share-btn" id="imgBtn" type="button">結果画像を保存<small>画像つきで投稿できる</small></button>
+          </div>
+          <div class="result-links">
+            <button type="button" id="linkZukan">図鑑を見る</button>
+            <button type="button" id="linkPractice">練習モードで握る</button>
+          </div>
+          <div class="result-cross">
+            <a class="cross-kagami" href="https://gamefun1226.github.io/kagamimochi-game/" target="_blank" rel="noopener noreferrer">🎍 鏡餅職人も遊ぶ</a>
+            <a class="cross-hanabi" href="https://gamefun1226.github.io/hanabi-game/" target="_blank" rel="noopener noreferrer">🎆 花火職人も遊ぶ</a>
+            <a class="cross-osaisen" href="https://gamefun1226.github.io/osaisen-game/" target="_blank" rel="noopener noreferrer">⛩️ お賽銭職人も遊ぶ</a>
+          </div>
+          <div class="result-follow" id="resultFollow">
+            <p class="result-follow-head">新作は、Xでいち早くお知らせします</p>
+            <a class="result-follow-btn" id="followResultBtn" href="https://x.com/Gamefun1226" target="_blank" rel="noopener noreferrer">店主をフォローする</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="zukan" id="zukanSection" aria-label="失敗作図鑑">
+        <div class="zukan-head">
+          <span class="zukan-title">失敗作図鑑</span>
+          <span class="zukan-count" id="zukanCount">0 / 6 コンプリート</span>
+        </div>
+        <div class="zukan-grid" id="zukanGrid"></div>
+      </section>
+
+      <section class="howto" aria-label="遊び方">
+        <h2 class="howto-title">遊び方</h2>
+        <div class="howto-cards">
+          <article class="howto-card">
+            <div class="howto-num" aria-hidden="true">1</div>
+            <div class="howto-body">
+              <h3>握る（長押し）</h3>
+              <p>ボタンを<b>長押し</b>して握り、ベストの長さで離す。ベストは具ごとに決まっていて画面に出る。ランダム要素はないので、覚えて体で攻略できる。</p>
+            </div>
+          </article>
+          <article class="howto-card">
+            <div class="howto-num" aria-hidden="true">2</div>
+            <div class="howto-body">
+              <h3>海苔を止める</h3>
+              <p>左右に動く<b>海苔</b>を、下の大きなボタンで中央に止める。速度はいつも一定。画面（ステージ）をタップしても反応しない。</p>
+            </div>
+          </article>
+          <article class="howto-card">
+            <div class="howto-num" aria-hidden="true">3</div>
+            <div class="howto-body">
+              <h3>3拍で整形</h3>
+              <p>仕上げの<b>三角整形</b>。「パン・パン・パン」の合図に合わせ、0.5秒間隔の3拍で下のボタンをタップして形を整える。</p>
+            </div>
+          </article>
+          <article class="howto-card">
+            <div class="howto-num" aria-hidden="true">4</div>
+            <div class="howto-body">
+              <h3>採点</h3>
+              <p>4項目で<b>100点満点</b>。100点で称号「国宝級おにぎり職人」。配点と満点の条件は下の「くわしい数字」にまとめた。</p>
+            </div>
+          </article>
+          <article class="howto-card">
+            <div class="howto-num" aria-hidden="true">5</div>
+            <div class="howto-body">
+              <h3>連勝とランク</h3>
+              <p><b>90点以上</b>で連勝が伸び、職人ランクが上がる。失敗作は図鑑に集まる。</p>
+            </div>
+          </article>
+        </div>
+        <p class="howto-practice"><b>練習モード</b>では、ベストゾーンと誤差が見える状態で握りを練習できる。</p>
+        <details class="howto-details">
+          <summary>くわしい数字を見る</summary>
+          <div class="howto-details-body">
+            <p class="hd-row"><span class="hd-label">具ごとのベスト</span>鮭 <b>0.85秒</b> ／ 梅 <b>0.70秒</b> ／ 昆布 <b>0.80秒</b> ／ ツナマヨ <b>0.90秒</b> ／ 明太子 <b>0.75秒</b></p>
+            <p class="hd-row"><span class="hd-label">配点（100点満点）</span>三角のキレ <b>30</b> ／ 握り圧の均一さ <b>30</b> ／ 具の重心バランス <b>20</b> ／ 三角整形リズム <b>20</b></p>
+            <p class="hd-row"><span class="hd-label">満点の条件</span>海苔 <b>±6px</b> ・ 握り誤差 <b>±0.04秒</b> ・ 具の重心 <b>±8px</b> ・ 3拍とも誤差 <b>±0.05秒以内</b></p>
+            <p class="hd-row"><span class="hd-label">職人ランクの順番</span>初級 → 中級 → 上級 → 匠 → 名人 → 伝説</p>
+          </div>
+        </details>
+      </section>
+      <section class="follow-box" aria-label="Xでフォロー">
+        <p class="follow-text">次の新作も、Xで先にのぞけます</p>
+        <a class="follow-btn" id="followFooterBtn" href="https://x.com/Gamefun1226" target="_blank" rel="noopener noreferrer">Xで新作をフォローする</a>
+      </section>
+      <section class="cross-box" aria-label="ほかのゲーム">
+        <h2 class="cross-title">ほかのゲームも遊ぶ</h2>
+        <div class="cross-cards">
+          <a class="cross-card cross-kagami" href="https://gamefun1226.github.io/kagamimochi-game/" target="_blank" rel="noopener noreferrer">
+            <span class="cc-emoji" aria-hidden="true">🎍</span>
+            <span class="cc-name">鏡餅職人</span>
+            <span class="cc-desc">餅を重ねてズレをpx採点</span>
+            <span class="cc-go">遊ぶ →</span>
+          </a>
+          <a class="cross-card cross-hanabi" href="https://gamefun1226.github.io/hanabi-game/" target="_blank" rel="noopener noreferrer">
+            <span class="cc-emoji" aria-hidden="true">🎆</span>
+            <span class="cc-name">花火職人</span>
+            <span class="cc-desc">リングの高さで開花させる</span>
+            <span class="cc-go">遊ぶ →</span>
+          </a>
+          <a class="cross-card cross-osaisen" href="https://gamefun1226.github.io/osaisen-game/" target="_blank" rel="noopener noreferrer">
+            <span class="cc-emoji" aria-hidden="true">⛩️</span>
+            <span class="cc-name">お賽銭職人</span>
+            <span class="cc-desc">60秒で硬貨を投げ入れる</span>
+            <span class="cc-go">遊ぶ →</span>
+          </a>
+        </div>
+      </section>
+      <p class="foot">登録なし ・ 開いてすぐ遊べます</p>
+    </div>
+
+    <div class="sticky-bar" id="stickyBar">
+      <button class="sticky-again" id="againBtn" type="button">もう一度握る</button>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+        var $ = function(id){ return document.getElementById(id); };
+        var stage=$("stage"), holder=$("holder"), mainBtn=$("mainBtn"), instruction=$("instruction"),
+            stepBadge=$("stepBadge"), gripWord=$("gripWord"),
+            noriTrack=$("noriTrack"), noriPiece=$("noriPiece"),
+            guName=$("guName"), guDot=$("guDot"), targetTimeEl=$("targetTime"),
+            resultCard=$("resultCard"), resultFigure=$("resultFigure"),
+            totalScoreEl=$("totalScore"), titleBadge=$("titleBadge"),
+            diagList=$("diagList"), causeBox=$("causeBox"), recordBox=$("recordBox"),
+            failNameEl=$("failName"), rarityEl=$("rarity"),
+            copyBtn=$("copyBtn"), againBtn=$("againBtn"),
+            playCountEl=$("playCount"), bestScoreEl=$("bestScore"),
+            diffChip=$("diffChip"),
+            nearMiss=$("nearMiss"), nearMissBig=$("nearMissBig"), nearMissSub=$("nearMissSub"),
+            rankLabel=$("rankLabel"), streakLabel=$("streakLabel"), zukanLabel=$("zukanLabel"),
+            zukanGrid=$("zukanGrid"), zukanCount=$("zukanCount"),
+            pGauge=$("pGauge"), pZone=$("pZone"), pMarker=$("pMarker"), pText=$("pText"),
+            pBar=$("pBar"), pBest=$("pBest"),
+            rhythmUI=$("rhythmUI"), rhythmCue=$("rhythmCue"), rhythmFeedback=$("rhythmFeedback"),
+            noriFeedback=$("noriFeedback"),
+            soundToggle=$("soundToggle"), stickyBar=$("stickyBar"),
+            shareXBtn=$("shareXBtn"), linkZukan=$("linkZukan"), linkPractice=$("linkPractice"),
+            fanfareSkip=$("fanfareSkip"),
+            followResultBtn=$("followResultBtn"), followTitleLink=$("followTitleLink"), followFooterBtn=$("followFooterBtn"),
+            modeChallengeBtn=$("modeChallenge"), modePracticeBtn=$("modePractice");
+
+        var GUS=[
+          {name:"鮭", color:"#f0764f", bg:"#fde3d8", emoji:"🐟", ideal:850},
+          {name:"梅", color:"#c2263f", bg:"#fbdfe3", emoji:"🌸", ideal:700},
+          {name:"昆布", color:"#3f5a36", bg:"#e2ecd9", emoji:"🌿", ideal:800},
+          {name:"ツナマヨ", color:"#e5b95c", bg:"#fdf3d3", emoji:"🐚", ideal:900},
+          {name:"明太子", color:"#e0567a", bg:"#fde0e8", emoji:"🌶", ideal:750}
+        ];
+        var FAIL_NAMES=["米の花火","ぺちゃんこ大陸","海苔だけおにぎり","具の脱走","四角い悲しみ","謎の立体"];
+        var RANKS=[
+          {name:"初級", at:0},{name:"中級", at:3},{name:"上級", at:6},
+          {name:"匠", at:10},{name:"名人", at:15},{name:"伝説", at:21}
+        ];
+
+        var mode="challenge"; // challenge | practice
+        var phase="ready"; // ready | gripping | nori | rhythm | result
+        var challengePlays=0, best=null;
+        var itemBest={shape:0, pressure:0, balance:0, rhythm:0};
+        var streak=0, wins90=0, prevResult=null;
+        var zukan={};
+        var gu=null, idealMs=850, pressStart=0, pressMs=0, rafId=null;
+        var noriPos=0, noriDir=1, noriRunning=false, noriLast=0, noriSpeed=0.62, noriPx=0, phaseStart=0;
+        var rhythm={beats:[], matched:[], errs:[], timers:[], done:false};
+        var lastResult=null;
+
+        /* ---------- GoatCounter イベント送信 ---------- */
+        function trackGC(path, title){
+          try{
+            if(window.goatcounter && typeof window.goatcounter.count==="function"){
+              window.goatcounter.count({path: path, title: title, event: true});
+            }
+          }catch(e){}
+        }
+
+        /* ---------- サウンド（WebAudioで生成するオリジナルの和素材音） ---------- */
+        var actx=null, masterGain=null, fanfareTimers=[];
+        var muted=false;
+        try{ muted=(localStorage.getItem("onigiri-muted")==="1"); }catch(e){ muted=false; }
+        function applyMuteUI(){
+          soundToggle.textContent=muted?"🔇":"🔊";
+          soundToggle.classList.toggle("off", muted);
+          soundToggle.setAttribute("aria-label", muted?"音をオンにする":"音をオフにする");
+        }
+        function ensureAudio(){
+          if(actx){ if(actx.state==="suspended") actx.resume(); return actx; }
+          try{
+            var AC=window.AudioContext||window.webkitAudioContext;
+            if(!AC) return null;
+            actx=new AC();
+            masterGain=actx.createGain();
+            masterGain.gain.value=muted?0:0.65;
+            masterGain.connect(actx.destination);
+          }catch(e){ actx=null; }
+          return actx;
+        }
+        function tone(o){
+          if(muted||!ensureAudio()) return;
+          var t0=actx.currentTime+(o.at||0);
+          var osc=actx.createOscillator(), g=actx.createGain();
+          osc.type=o.type||"sine";
+          osc.frequency.setValueAtTime(o.f, t0);
+          if(o.f2) osc.frequency.exponentialRampToValueAtTime(Math.max(30,o.f2), t0+o.d);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(o.g||0.2, t0+0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0+o.d);
+          osc.connect(g); g.connect(masterGain);
+          osc.start(t0); osc.stop(t0+o.d+0.05);
+        }
+        function noiseHit(o){
+          if(muted||!ensureAudio()) return;
+          var t0=actx.currentTime+(o.at||0);
+          var len=Math.max(1, Math.floor(actx.sampleRate*o.d));
+          var buf=actx.createBuffer(1, len, actx.sampleRate);
+          var ch=buf.getChannelData(0);
+          for(var i=0;i<len;i++) ch[i]=(Math.random()*2-1)*(1-i/len);
+          var src=actx.createBufferSource(); src.buffer=buf;
+          var fl=actx.createBiquadFilter(); fl.type=o.ft||"bandpass"; fl.frequency.value=o.ff||1200; fl.Q.value=o.q||1;
+          if(o.ff2) fl.frequency.exponentialRampToValueAtTime(o.ff2, t0+o.d);
+          var g=actx.createGain(); g.gain.value=o.g||0.15;
+          src.connect(fl); fl.connect(g); g.connect(masterGain);
+          src.start(t0);
+        }
+        // 共通タップ音（木を軽く打つ音）
+        function sTap(){ noiseHit({d:0.05, ff:2100, q:1.2, g:0.10}); tone({f:640, f2:420, d:0.05, type:"triangle", g:0.05}); }
+        // 握り中の刻み音
+        function sTick(pitch, bright){
+          if(bright){ tone({f:920, d:0.06, type:"sine", g:0.10}); noiseHit({d:0.03, ff:2600, g:0.05}); }
+          else{ noiseHit({d:0.035, ff:900+pitch*420, q:2, g:0.07}); }
+        }
+        function sPon(){ tone({f:540, f2:760, d:0.13, type:"sine", g:0.22}); tone({f:1080, d:0.08, type:"sine", g:0.07}); }
+        function sBofu(){ tone({f:150, f2:65, d:0.17, type:"sine", g:0.20}); noiseHit({d:0.12, ft:"lowpass", ff:420, g:0.10}); }
+        function sPari(){ noiseHit({d:0.05, ft:"highpass", ff:2800, g:0.16}); tone({f:880, d:0.10, type:"triangle", g:0.10}); tone({f:1318, d:0.12, type:"triangle", g:0.08, at:0.03}); }
+        function sSuka(){ noiseHit({d:0.13, ff:2400, ff2:700, q:1.4, g:0.08}); }
+        function sTon(high){ noiseHit({d:0.045, ff:high?2300:1750, q:3, g:0.20}); tone({f:high?1180:940, f2:700, d:0.05, type:"square", g:0.035}); }
+        function sStamp(){ tone({f:95, f2:48, d:0.22, type:"sine", g:0.30}); noiseHit({d:0.07, ft:"lowpass", ff:300, g:0.16}); }
+        function sComical(){ tone({f:520, f2:300, d:0.16, type:"triangle", g:0.10}); tone({f:392, f2:330, d:0.12, type:"triangle", g:0.08, at:0.10}); }
+        function sDiag(i){ tone({f:470+i*90, f2:(470+i*90)*1.18, d:0.10, type:"triangle", g:0.12}); }
+        function sFanfare(){
+          skipFanfare();
+          fanfareSkip.classList.add("on");
+          var notes=[523.25, 659.25, 783.99, 1046.5];
+          fanfareTimers.push(setTimeout(function(){ tone({f:82, f2:40, d:0.5, type:"sine", g:0.30}); }, 500));
+          notes.forEach(function(f, i){
+            fanfareTimers.push(setTimeout(function(){
+              tone({f:f, d:0.34, type:"triangle", g:0.16});
+              tone({f:f*2, d:0.18, type:"sine", g:0.05});
+            }, 520+i*170));
+          });
+          fanfareTimers.push(setTimeout(function(){ tone({f:98, f2:45, d:0.55, type:"sine", g:0.28}); sStamp(); }, 1250));
+          fanfareTimers.push(setTimeout(function(){ fanfareSkip.classList.remove("on"); }, 2100));
+        }
+        function skipFanfare(){
+          fanfareTimers.forEach(function(t){ clearTimeout(t); });
+          fanfareTimers=[];
+          fanfareSkip.classList.remove("on");
+        }
+        soundToggle.addEventListener("click", function(){
+          muted=!muted;
+          try{ localStorage.setItem("onigiri-muted", muted?"1":"0"); }catch(e){}
+          ensureAudio();
+          if(masterGain) masterGain.gain.value=muted?0:0.65;
+          applyMuteUI();
+          if(!muted) sTap();
+        });
+        applyMuteUI();
+        // AudioContextの解放はボタン操作のタイミングでのみ行う（画面タップでは何も起きない）
+        // 全ボタン共通のタップ音
+        document.addEventListener("click", function(e){
+          var b=e.target && e.target.closest ? e.target.closest("button") : null;
+          if(b && b.id!=="mainBtn" && b.id!=="soundToggle") sTap();
+        });
+
+        /* ---------- ステップ表示 ---------- */
+        function setStep(idx){
+          for(var i=0;i<3;i++){
+            var p=$("stepPill"+i);
+            p.classList.toggle("now", i===idx);
+            p.classList.toggle("done", idx>2 || i<idx);
+          }
+        }
+
+        function rand(a,b){ return a+Math.random()*(b-a); }
+        function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+        function fmt2(v){ return (Math.round(v*100)/100).toFixed(2); }
+        function falloff(x, win, zeroAt){
+          if(x<=win) return 1;
+          if(x>=zeroAt) return 0;
+          return Math.pow(1-(x-win)/(zeroAt-win), 1.8);
+        }
+        function rankInfo(){
+          var cur=RANKS[0], next=null;
+          for(var i=0;i<RANKS.length;i++){
+            if(wins90>=RANKS[i].at){ cur=RANKS[i]; next=RANKS[i+1]||null; }
+          }
+          return {cur:cur, next:next, need: next ? next.at-wins90 : 0};
+        }
+        function updateStatus(){
+          var ri=rankInfo();
+          rankLabel.textContent=ri.cur.name+(ri.next ? "（"+ri.next.name+"まであと"+ri.need+"勝）" : "（最高位）");
+          streakLabel.textContent=String(streak);
+          var n=0; for(var k in zukan){ if(zukan[k]) n++; }
+          zukanLabel.textContent=n+"/6";
+          zukanCount.textContent=n+" / 6 コンプリート";
+          zukanGrid.innerHTML=FAIL_NAMES.map(function(name){
+            return '<span class="zukan-chip'+(zukan[name]?" got":"")+'">'+(zukan[name]?name:"？？？")+'</span>';
+          }).join("");
+          bestScoreEl.textContent=(best===null?"―":String(best));
+        }
+
+        /* ---------- SVG 描画 ---------- */
+        function grains(cx,cy,spread,n,seed){
+          var s="";
+          var pts=[[0,0],[-38,26],[36,22],[-16,52],[20,58],[-52,66],[54,70],[-28,88],[30,94],[0,72],[-8,116],[14,124],[-44,108],[46,112],[0,34],[-58,40],[58,44]];
+          for(var i=0;i<Math.min(n,pts.length);i++){
+            var x=cx+pts[i][0]*spread, y=cy+pts[i][1]*spread;
+            s+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="7" ry="3.4" fill="#ffffff" stroke="#ddd3c2" stroke-width="1" transform="rotate('+((i*37)%50-25)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';
+          }
+          return s;
+        }
+        function blobSVG(){
+          return '<svg viewBox="0 0 300 260" aria-hidden="true">'
+            + '<ellipse cx="150" cy="228" rx="98" ry="14" fill="rgba(0,0,0,.22)"/>'
+            + '<ellipse cx="150" cy="222" rx="104" ry="10" fill="#e9e2d2"/>'
+            + '<g id="blobG" class="breathing">'
+            + '<path d="M150 58 C 205 58 232 108 226 152 C 220 196 190 214 150 214 C 110 214 80 196 74 152 C 68 108 95 58 150 58 Z" fill="#fffdf6" stroke="#e2d7c3" stroke-width="2.5"/>'
+            + grains(150,86,1,12)
+            + '<circle cx="150" cy="128" r="15" fill="'+gu.color+'"/>'
+            + '<circle cx="145" cy="123" r="5" fill="rgba(255,255,255,.55)"/>'
+            + '</g></svg>';
+        }
+        // opts: {squash, tilt, twist, ingOff, ingEscape, noriOff(-1..1), noriOnly, square, scatter, gold}
+        function onigiriSVG(o){
+          var bodyFill=o.gold ? 'url(#goldG)' : '#fffdf6';
+          var bodyStroke=o.gold ? '#8a6420' : '#e2d7c3';
+          var defs=o.gold ? '<defs><linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8dc8a"/><stop offset=".55" stop-color="#e3b959"/><stop offset="1" stop-color="#c08c2e"/></linearGradient></defs>' : '';
+          var body;
+          if(o.square){
+            body='<path d="M92 84 C 92 70 104 62 118 62 L 182 62 C 196 62 208 70 208 84 L 208 196 C 208 214 196 224 180 224 L 120 224 C 104 224 92 214 92 196 Z" fill="'+bodyFill+'" stroke="'+bodyStroke+'" stroke-width="2.5"/>';
+          }else{
+            body='<path d="M150 34 C 168 34 226 138 240 190 C 247 216 233 232 204 232 L 96 232 C 67 232 53 216 60 190 C 74 138 132 34 150 34 Z" fill="'+bodyFill+'" stroke="'+bodyStroke+'" stroke-width="2.5"/>';
+          }
+          var g=defs;
+          g+='<ellipse cx="150" cy="240" rx="104" ry="12" fill="rgba(0,0,0,.22)"/>';
+          g+='<ellipse cx="150" cy="234" rx="110" ry="9" fill="#e9e2d2"/>';
+          var inner="";
+          if(o.tilt) inner+=" rotate("+o.tilt+")";
+          if(o.twist) inner+=" skewX("+o.twist+")";
+          if(o.squash) inner+=" scale(1.18 "+(1-o.squash*0.45)+")";
+          if(o.noriOnly) inner+=" scale(.62)";
+          g+='<g transform="translate(150 150)'+inner+' translate(-150 -150)">';
+          g+=body;
+          if(!o.gold) g+=grains(150,70, o.square?0.8:1, o.scatter?8:15);
+          if(!o.ingEscape && !o.noriOnly){
+            g+='<circle cx="'+(150+o.ingOff)+'" cy="128" r="16" fill="'+gu.color+'"/>';
+            g+='<circle cx="'+(145+o.ingOff)+'" cy="122" r="5.5" fill="rgba(255,255,255,.55)"/>';
+          }
+          var nw=o.noriOnly?170:74, nh=o.noriOnly?120:78;
+          var nx=150-(nw/2)+(o.noriOff*62), ny=o.noriOnly?118:158;
+          g+='<rect x="'+nx.toFixed(1)+'" y="'+ny+'" width="'+nw+'" height="'+nh+'" rx="7" fill="#1d2126"/>';
+          g+='<rect x="'+(nx+6).toFixed(1)+'" y="'+(ny+6)+'" width="'+(nw-12)+'" height="'+(nh-12)+'" rx="4" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+          g+='</g>';
+          if(o.ingEscape){
+            g+='<circle cx="252" cy="216" r="15" fill="'+gu.color+'"/><circle cx="247" cy="210" r="5" fill="rgba(255,255,255,.55)"/>';
+            g+='<path d="M232 206 q10 -8 14 2" stroke="#cbbfa8" stroke-width="2" fill="none" stroke-dasharray="3 3"/>';
+          }
+          if(o.scatter){
+            var sp=[[38,214],[64,238],[240,232],[262,206],[24,178],[272,160],[96,246],[206,248]];
+            for(var i=0;i<sp.length;i++){
+              g+='<ellipse cx="'+sp[i][0]+'" cy="'+sp[i][1]+'" rx="7" ry="3.4" fill="#fffdf6" stroke="#ddd3c2" transform="rotate('+(i*41%60-30)+' '+sp[i][0]+' '+sp[i][1]+')"/>';
+            }
+          }
+          return '<svg viewBox="0 0 300 260" aria-hidden="true">'+g+'</svg>';
+        }
+
+        /* ---------- ラウンド開始 ---------- */
+        function clearRhythm(){
+          rhythm.timers.forEach(function(t){ clearTimeout(t); });
+          rhythm={beats:[], matched:[], errs:[], timers:[], done:false};
+          rhythmUI.classList.remove("on");
+        }
+        function startRound(){
+          clearRhythm();
+          skipFanfare();
+          cancelAnimationFrame(rafId);
+          stickyBar.classList.remove("on");
+          document.body.classList.remove("has-sticky");
+          againBtn.disabled=false;
+          setStep(0);
+          phase="ready";
+          gu=GUS[Math.floor(Math.random()*GUS.length)];
+          idealMs=gu.ideal;
+          pressMs=0; noriPos=rand(-0.3,0.3); noriDir=Math.random()<0.5?-1:1; noriPx=0;
+          guName.textContent=gu.name;
+          guDot.style.background=gu.bg; guDot.textContent=gu.emoji;
+          targetTimeEl.textContent=fmt2(idealMs/1000);
+          playCountEl.textContent=String(challengePlays+1);
+          holder.innerHTML=blobSVG();
+          noriTrack.classList.remove("on");
+          resultCard.classList.remove("on");
+          resultCard.classList.remove("perfect");
+          stepBadge.textContent="手順 1 / 3 ・ 握る";
+          var targetTxt=fmt2(idealMs/1000);
+          instruction.innerHTML="ベストは "+targetTxt+" 秒。数えて、ぴったりで離そう<small>下のボタンを長押しして握り、ベストの長さで離そう</small>";
+          mainBtn.disabled=false;
+          mainBtn.classList.remove("nori-mode"); mainBtn.classList.remove("rhythm-mode");
+          mainBtn.innerHTML='長押しで握る<span class="sub">短すぎるとバラける ／ 長すぎると潰れる</span>';
+          gripWord.classList.remove("on");
+          noriFeedback.classList.remove("on");
+          // 握りゲージ（本番・練習共通。★がベスト位置、ゾーン表示は練習のみ）
+          pGauge.classList.add("on");
+          var scale=1400;
+          pZone.style.display=(mode==="practice")?"block":"none";
+          pZone.style.left=clamp((idealMs-120)/scale*100,0,100)+"%";
+          pZone.style.width=(240/scale*100)+"%";
+          pBest.style.left=clamp(idealMs/scale*100,0,100)+"%";
+          pMarker.style.left="0%";
+          pBar.classList.remove("near");
+          pText.textContent=(mode==="practice")
+            ? "緑のゾーンがベスト（"+targetTxt+"秒）"
+            : "★がベスト（"+targetTxt+"秒）。近づくとゲージが光る";
+          updateStatus();
+        }
+
+        /* ---------- 握りフェーズ ---------- */
+        function beginGrip(e){
+          if(phase!=="ready") return;
+          if(e) e.preventDefault();
+          phase="gripping";
+          trackGC("play-start", "プレイ開始");
+          pressStart=performance.now();
+          gripWord.classList.add("on");
+          instruction.innerHTML="ギュッ…ギュッ…<small>ベストは "+fmt2(idealMs/1000)+" 秒。いいところで離して！</small>";
+          var blob=document.getElementById("blobG");
+          if(blob){ blob.classList.remove("breathing"); }
+          cancelAnimationFrame(rafId);
+          var lastTickAt=0;
+          var tick=function(){
+            if(phase!=="gripping") return;
+            var t=performance.now()-pressStart;
+            var s=clamp(t/1700,0,1);
+            if(blob){
+              blob.style.transformOrigin="50% 88%";
+              blob.style.transform="scale("+(1+s*0.16).toFixed(3)+" "+(1-s*0.30).toFixed(3)+")";
+            }
+            var pct=clamp(t/1400*100,0,100);
+            pMarker.style.left=pct+"%";
+            var near=Math.abs(t-idealMs)<=110;
+            pBar.classList.toggle("near", near);
+            if(mode==="practice"){
+              var diff=(t-idealMs)/1000;
+              if(Math.abs(diff)<=0.04) pText.textContent=fmt2(t/1000)+"秒 ― ベスト圏内！ ここで離す";
+              else if(diff<0) pText.textContent=fmt2(t/1000)+"秒 ― ベストまであと "+fmt2(-diff)+"秒";
+              else pText.textContent=fmt2(t/1000)+"秒 ― ベストより "+fmt2(diff)+"秒 オーバー";
+            }else if(near){
+              pText.textContent="ベスト付近！ 音と光が合図";
+            }
+            // 刻み音：進むほど少しずつ高く、ベスト付近だけ音色が変わる
+            if(t-lastTickAt>=115){
+              lastTickAt=t;
+              sTick(clamp(t/idealMs,0,1.4), near);
+            }
+            rafId=requestAnimationFrame(tick);
+          };
+          rafId=requestAnimationFrame(tick);
+          if(navigator.vibrate) navigator.vibrate(10);
+        }
+        function endGrip(){
+          if(phase!=="gripping") return;
+          pressMs=performance.now()-pressStart;
+          cancelAnimationFrame(rafId);
+          gripWord.classList.remove("on");
+          pGauge.classList.remove("on");
+          if(pressMs<70){ // 誤タップ扱いでやり直し
+            phase="ready";
+            holder.innerHTML=blobSVG();
+            pGauge.classList.add("on");
+            instruction.innerHTML="ベストは "+fmt2(idealMs/1000)+" 秒。数えて、ぴったりで離そう<small>下のボタンを長押しして握り、ベストの長さで離そう</small>";
+            return;
+          }
+          if(Math.abs(gripErrSec())<=0.06) sPon(); else sBofu();
+          startNori();
+        }
+
+        /* ---------- 海苔フェーズ ---------- */
+        function gripErrSec(){ return (pressMs-idealMs)/1000; }
+        function ingOffset(){ return clamp(gripErrSec()*160,-85,85); }
+        function previewDeform(){
+          var e=gripErrSec();
+          var o={squash:0,tilt:0,twist:0,ingOff:ingOffset(),ingEscape:false,noriOff:0,noriOnly:false,square:false,scatter:false,gold:false};
+          if(e>0.3) o.squash=clamp((e-0.3)/0.9,0,1);
+          if(e<-0.3) o.scatter=true;
+          return o;
+        }
+        function startNori(){
+          phase="nori"; phaseStart=performance.now();
+          setStep(1);
+          holder.innerHTML=onigiriSVG(previewDeform());
+          noriTrack.classList.add("on");
+          stepBadge.textContent="手順 2 / 3 ・ 海苔";
+          instruction.innerHTML="海苔が左右に動いているよ<small>下の「ここで止める」ボタンで止めて、中央に合わせよう（速度はいつも一定）</small>";
+          mainBtn.classList.add("nori-mode");
+          mainBtn.innerHTML='ここで止める<span class="sub">海苔を中央に合わせる</span>';
+          noriRunning=true; noriLast=performance.now();
+          cancelAnimationFrame(rafId);
+          var prevSign=0;
+          var step=function(now){
+            if(!noriRunning) return;
+            var dt=Math.min(50, now-noriLast); noriLast=now;
+            noriPos += noriDir * noriSpeed * (dt/1000) * 2;
+            var sign=noriPos>0?1:(noriPos<0?-1:0);
+            if(sign!==0 && prevSign!==0 && sign!==prevSign){ tone({f:1500, d:0.03, type:"sine", g:0.035}); }
+            if(sign!==0) prevSign=sign;
+            if(noriPos>1){ noriPos=1; noriDir=-1; }
+            if(noriPos<-1){ noriPos=-1; noriDir=1; }
+            var trackW=noriTrack.clientWidth-64;
+            noriPiece.style.left=((noriPos+1)/2*trackW)+"px";
+            rafId=requestAnimationFrame(step);
+          };
+          rafId=requestAnimationFrame(step);
+        }
+        function stopNori(){
+          if(phase!=="nori") return;
+          if(performance.now()-phaseStart<220) return; // 握り離し直後のクリック誤爆防止
+          noriRunning=false;
+          cancelAnimationFrame(rafId);
+          var halfW=(noriTrack.clientWidth-64)/2;
+          noriPx=noriPos*halfW;
+          if(navigator.vibrate) navigator.vibrate(15);
+          // ズレを矢印＋数値で即表示してから整形へ
+          var apx=Math.round(Math.abs(noriPx));
+          if(apx<=6){ sPari(); noriFeedback.textContent="ど真ん中！ ±"+apx+" px"; }
+          else{
+            if(apx<=30) sPari(); else sSuka();
+            noriFeedback.textContent=(noriPx>0?"→ 右に ":"← 左に ")+apx+" px ずれた";
+          }
+          noriFeedback.classList.add("on");
+          phase="nori-done";
+          setTimeout(function(){
+            noriFeedback.classList.remove("on");
+            if(phase==="nori-done") startRhythm();
+          }, 700);
+        }
+
+        /* ---------- 三角整形リズムフェーズ ---------- */
+        function dotEl(i){ return $("rdot"+i); }
+        function startRhythm(){
+          phase="rhythm"; phaseStart=performance.now();
+          setStep(2);
+          rhythmFeedback.textContent="";
+          noriTrack.classList.remove("on");
+          stepBadge.textContent="手順 3 / 3 ・ 三角整形";
+          instruction.innerHTML="仕上げ！「パン」の合図に合わせて下のボタンを3回タップ<small>0.5秒間隔のリズムで形を整える</small>";
+          mainBtn.classList.remove("nori-mode");
+          mainBtn.classList.add("rhythm-mode");
+          mainBtn.innerHTML='パン！<span class="sub">合図に合わせてタップ</span>';
+          rhythmUI.classList.add("on");
+          rhythmCue.textContent="よーい…";
+          for(var i=0;i<3;i++){ dotEl(i).className="r-dot"+(i===2?" third":""); }
+          var t0=performance.now()+950;
+          rhythm.beats=[t0, t0+500, t0+1000];
+          rhythm.matched=[false,false,false];
+          rhythm.errs=[null,null,null];
+          rhythm.done=false;
+          rhythm.timers=[];
+          rhythm.beats.forEach(function(bt, idx){
+            rhythm.timers.push(setTimeout(function(){
+              if(phase!=="rhythm") return;
+              rhythmCue.textContent="パン！";
+              rhythmCue.classList.remove("pop"); void rhythmCue.offsetWidth; rhythmCue.classList.add("pop");
+              sTon(idx===0);
+              var d=dotEl(idx);
+              if(!rhythm.matched[idx]) d.classList.add("hit");
+              if(navigator.vibrate) navigator.vibrate(6);
+            }, Math.max(0, bt-performance.now())));
+            rhythm.timers.push(setTimeout(function(){
+              if(phase!=="rhythm") return;
+              var d=dotEl(idx);
+              if(!rhythm.matched[idx]){ d.classList.remove("hit"); d.classList.add("miss"); }
+            }, Math.max(0, bt+300-performance.now())));
+          });
+          rhythm.timers.push(setTimeout(function(){ finishRhythm(); }, Math.max(0, t0+1000+480-performance.now())));
+        }
+        function rhythmTap(){
+          if(phase!=="rhythm" || rhythm.done) return;
+          var now=performance.now();
+          var bestIdx=-1, bestAbs=1e9;
+          for(var i=0;i<3;i++){
+            if(rhythm.matched[i]) continue;
+            var d=Math.abs(now-rhythm.beats[i]);
+            if(d<bestAbs){ bestAbs=d; bestIdx=i; }
+          }
+          if(bestIdx<0) return;
+          if(bestAbs>420) return; // 合図から遠すぎるタップは無効
+          rhythm.matched[bestIdx]=true;
+          rhythm.errs[bestIdx]=(now-rhythm.beats[bestIdx])/1000;
+          var dEl=dotEl(bestIdx);
+          dEl.classList.remove("hit");
+          var ae=Math.abs(rhythm.errs[bestIdx]);
+          dEl.classList.add(ae<=0.09 ? "good" : "bad");
+          rhythmFeedback.textContent=(bestIdx+1)+"拍目："+(ae<=0.05 ? "ジャスト！" : (rhythm.errs[bestIdx]<0 ? "少し早い" : "少し遅い")+"（"+fmt2(ae)+"秒）");
+          if(bestIdx===2 && ae<=0.09){ sTon(true); sPon(); } else { sTon(bestIdx===0); }
+          if(navigator.vibrate) navigator.vibrate(10);
+          if(rhythm.matched[0]&&rhythm.matched[1]&&rhythm.matched[2]){
+            rhythm.timers.push(setTimeout(function(){ finishRhythm(); },180));
+          }
+        }
+        function finishRhythm(){
+          if(phase!=="rhythm" || rhythm.done) return;
+          rhythm.done=true;
+          rhythm.timers.forEach(function(t){ clearTimeout(t); });
+          rhythmUI.classList.remove("on");
+          showResult();
+        }
+
+        /* ---------- 診断 ---------- */
+        function commentFor(kind, frac){
+          if(kind==="shape"){
+            if(frac>=0.95) return "ほぼ完璧。海苔がど真ん中";
+            if(frac>=0.75) return "海苔の収まりが良い";
+            if(frac>=0.5) return "海苔が少し寄り気味";
+            if(frac>=0.25) return "海苔が中央からずれている";
+            return "海苔が端っこに追いやられている";
+          }
+          if(kind==="pressure"){
+            if(frac>=0.95) return "ほぼ完璧。ふっくら均一";
+            if(frac>=0.75) return "握り加減が安定している";
+            if(frac>=0.5) return "まずまず均一";
+            if(frac>=0.25) return "硬さにムラがある";
+            return "握り圧が大きくずれた";
+          }
+          if(kind==="balance"){
+            if(frac>=0.95) return "ほぼ完璧。具がど真ん中";
+            if(frac>=0.75) return "具の収まりが良い";
+            if(frac>=0.5) return "具が少し寄り気味";
+            if(frac>=0.25) return "具が片側に寄っている";
+            return "具が端っこに追いやられている";
+          }
+          // rhythm
+          if(frac>=0.95) return "ほぼ完璧。3拍が揃った見事な整形";
+          if(frac>=0.75) return "リズムが安定している";
+          if(frac>=0.5) return "拍が少し揃っていない";
+          if(frac>=0.25) return "リズムが乱れ気味";
+          return "拍がバラバラで形が整わなかった";
+        }
+        function gradeOf(frac, perfect){
+          if(perfect) return "S";
+          if(frac>=0.95) return "S";
+          if(frac>=0.8) return "A";
+          if(frac>=0.6) return "B";
+          if(frac>=0.35) return "C";
+          return "D";
+        }
+        function computeResult(){
+          var e=gripErrSec(), absE=Math.abs(e);
+          var noriAbs=Math.abs(noriPx);
+          var ingOff=ingOffset(), absIng=Math.abs(ingOff);
+          // 配点：三角のキレ30（海苔）／握り圧30／具の重心20／整形リズム20
+          var shapePts=30*falloff(noriAbs, 6, 95);
+          var pressurePts=30*falloff(absE, 0.04, 0.45);
+          var balancePts=20*falloff(absIng, 8, 75);
+          var beatErrs=[], worstBeat=-1, worstBeatErr=0;
+          var rhythmPts=0;
+          for(var i=0;i<3;i++){
+            var be=(rhythm.errs[i]===null) ? 0.30 : Math.abs(rhythm.errs[i]);
+            beatErrs.push(be);
+            rhythmPts += (20/3)*falloff(be, 0.05, 0.30);
+            if(be>worstBeatErr){ worstBeatErr=be; worstBeat=i; }
+          }
+          var totalF=shapePts+pressurePts+balancePts+rhythmPts;
+          var total=clamp(Math.round(totalF),1,100);
+          var ratio=pressMs/idealMs;
+          var fail=false;
+          if(total<=34) fail=true;
+          if(ratio<0.45||ratio>2.0||noriAbs>72) fail=true;
+          if(fail && total>40) total=40;
+          var title;
+          if(total>=100) title="国宝級おにぎり職人";
+          else if(total>=90) title="名人";
+          else if(total>=75) title="職人";
+          else if(total>=55) title="一人前";
+          else if(total>=35) title="見習い";
+          else { title="おにぎり初心者"; fail=true; }
+          // 失敗の形
+          var form={squash:0,tilt:0,twist:0,ingOff:ingOff,ingEscape:false,noriOff:noriPos,noriOnly:false,square:false,scatter:false,gold:(total>=100&&!fail)};
+          var failName=null, rarity=0, cause=null, causeKind=null;
+          if(e>0.3) form.squash=clamp((e-0.3)/0.9,0.15,1);
+          if(e<-0.3) form.scatter=true;
+          // 一番弱い項目＝原因（1つだけ）
+          var fracs={shape:shapePts/30, pressure:pressurePts/30, balance:balancePts/20, rhythm:rhythmPts/20};
+          var weakest="pressure", wf=2;
+          ["shape","pressure","balance","rhythm"].forEach(function(k){ if(fracs[k]<wf){ wf=fracs[k]; weakest=k; } });
+          causeKind=weakest;
+          if(weakest==="pressure"){
+            cause = e>0 ? "握りがベストより "+fmt2(e)+" 秒長かった。次は気持ち早めに離そう。"
+                         : "握りがベストより "+fmt2(-e)+" 秒短かった。あと少しだけ長く握ろう。";
+          }else if(weakest==="shape"){
+            cause="海苔が中央から "+Math.round(noriAbs)+" pxずれていた。真ん中を過ぎる一瞬前に止めるのがコツ。";
+          }else if(weakest==="balance"){
+            cause="具が中央から "+Math.round(absIng)+" px寄っていた。握り誤差が小さいほど具も中央に収まるよ。";
+          }else{
+            cause=(worstBeat+1)+"拍目のタイミングが "+fmt2(worstBeatErr)+" 秒ずれていた。0.5秒間隔を心の中で数えると合う。";
+          }
+          if(fail){
+            var kind;
+            if(ratio<0.55) kind="scatter";
+            else if(ratio>1.85) kind="crush";
+            else if(noriAbs>55) kind="nori";
+            else if(absIng>52) kind="escape";
+            else if(ratio>1.4) kind="square";
+            else kind="mystery";
+            if(kind==="scatter"){ form.scatter=true; failName="米の花火"; }
+            if(kind==="crush"){ form.squash=1; failName="ぺちゃんこ大陸"; }
+            if(kind==="nori"){ form.noriOnly=true; failName="海苔だけおにぎり"; }
+            if(kind==="escape"){ form.ingEscape=true; failName="具の脱走"; }
+            if(kind==="square"){ form.square=true; form.squash=0.4; failName="四角い悲しみ"; }
+            if(kind==="mystery"){ form.twist=16; form.tilt=9; failName="謎の立体"; }
+            var extreme=Math.max(absE/0.45, noriAbs/83, worstBeatErr/0.3);
+            rarity= extreme>1.1?5 : extreme>0.85?4 : extreme>0.6?3 : extreme>0.4?2 : 1;
+          }else if(total<90){
+            form.tilt= total<55 ? rand(-6,6) : rand(-3,3);
+          }
+          // 97〜99点の「あと少し」
+          // 最も減点の大きい項目を満点にした場合に実際に届く点数（合計＋その項目の減点分）で判定し、
+          // 100点に届く場合だけ「100点でした」と言う。届かない場合は到達する点数を表示する。
+          var near=null;
+          if(total>=97 && total<=99){
+            var deds={shape:30-shapePts, pressure:30-pressurePts, balance:20-balancePts, rhythm:20-rhythmPts};
+            var nearKind="shape", maxDed=-1;
+            ["shape","pressure","balance","rhythm"].forEach(function(k){ if(deds[k]>maxDed){ maxDed=deds[k]; nearKind=k; } });
+            var potential=clamp(Math.round(totalF+maxDed),1,100);
+            var scoreTail=(potential>=100) ? "100点でした" : potential+"点でした";
+            if(nearKind==="pressure"){
+              var need=Math.max(0.01, absE-0.04);
+              near={ big:(e>0 ? "あと "+fmt2(need)+" 秒短ければ" : "あと "+fmt2(need)+" 秒長ければ")+" "+scoreTail,
+                     sub:"惜しかったのは「握り圧の均一さ」。ベスト "+fmt2(idealMs/1000)+" 秒との誤差は "+fmt2(absE)+" 秒だった",
+                     short:"あと"+fmt2(need)+"秒" };
+            }else if(nearKind==="shape"){
+              var needPx=Math.max(1, Math.round(noriAbs-6));
+              near={ big:"あと "+needPx+" px中央寄りなら "+scoreTail,
+                     sub:"惜しかったのは「三角のキレ」。海苔は中央から "+Math.round(noriAbs)+" pxずれていた",
+                     short:"あと"+needPx+"px" };
+            }else if(nearKind==="balance"){
+              var needPx2=Math.max(1, Math.round(absIng-8));
+              near={ big:"具があと "+needPx2+" px中央なら "+scoreTail,
+                     sub:"惜しかったのは「具の重心バランス」。具は中央から "+Math.round(absIng)+" px寄っていた",
+                     short:"あと"+needPx2+"px" };
+            }else{
+              var needR=Math.max(0.01, worstBeatErr-0.05);
+              var othersPerfect=true;
+              for(var bi=0;bi<3;bi++){ if(bi!==worstBeat && beatErrs[bi]>0.05) othersPerfect=false; }
+              if(othersPerfect){
+                near={ big:(worstBeat+1)+"拍目があと "+fmt2(needR)+" 秒合えば "+scoreTail,
+                       sub:"惜しかったのは「三角整形リズム」。最大の拍誤差は "+fmt2(worstBeatErr)+" 秒だった",
+                       short:"あと"+fmt2(needR)+"秒" };
+              }else{
+                near={ big:"3拍すべてが合えば "+scoreTail,
+                       sub:"惜しかったのは「三角整形リズム」。最大の拍誤差は "+fmt2(worstBeatErr)+" 秒だった",
+                       short:"あと少し" };
+              }
+            }
+          }
+          return {errSec:e, shape:shapePts, pressure:pressurePts, balance:balancePts, rhythm:rhythmPts,
+                  fracs:fracs, beatErrs:beatErrs, total:total, totalF:totalF,
+                  title:title, fail:fail, form:form, failName:failName, rarity:rarity,
+                  cause:cause, causeKind:causeKind, near:near, noriPx:noriPx, ingOff:ingOff,
+                  isPractice:(mode==="practice")};
+        }
+
+        function showResult(){
+          phase="result";
+          setStep(3);
+          var r=computeResult();
+          lastResult=r;
+          trackGC("result", "結果表示");
+          if(r.total>=100) trackGC("score-100", "100点達成");
+          var perfect=(r.total>=100 && !r.fail);
+          var streakBefore=streak;
+          // 記録の更新（本番のみ）
+          var diff=null;
+          if(!r.isPractice){
+            if(prevResult) diff=r.total-prevResult.total;
+            if(best===null||r.total>best) best=r.total;
+            if(r.shape>itemBest.shape) itemBest.shape=r.shape;
+            if(r.pressure>itemBest.pressure) itemBest.pressure=r.pressure;
+            if(r.balance>itemBest.balance) itemBest.balance=r.balance;
+            if(r.rhythm>itemBest.rhythm) itemBest.rhythm=r.rhythm;
+            if(r.total>=90){ streak++; wins90++; } else { streak=0; }
+            if(r.fail && r.failName) zukan[r.failName]=true;
+            prevResult=r;
+            challengePlays++;
+          }
+          noriTrack.classList.remove("on");
+          mainBtn.disabled=true;
+          stepBadge.textContent="完成！";
+          instruction.innerHTML="握り上がり！<small>診断結果は下のカードで確認してね</small>";
+          holder.innerHTML=onigiriSVG(r.form);
+          resultFigure.innerHTML=onigiriSVG(r.form);
+          totalScoreEl.textContent=String(r.total);
+          titleBadge.textContent="称号「"+r.title+"」";
+          titleBadge.classList.toggle("fail", r.fail);
+          resultCard.classList.toggle("perfect", perfect);
+          if(r.fail){
+            failNameEl.style.display="block";
+            failNameEl.textContent="『"+r.failName+"』 誕生";
+            rarityEl.style.display="block";
+            var stars=""; for(var i=0;i<5;i++) stars+=(i<r.rarity?"★":"☆");
+            rarityEl.innerHTML=stars+' <small>失敗レア度</small>';
+          }else{
+            failNameEl.style.display="none"; rarityEl.style.display="none";
+          }
+          // 前回との差
+          if(!r.isPractice && diff!==null){
+            diffChip.style.display="block";
+            diffChip.className="diff-chip"+(diff<0?" down":"");
+            diffChip.textContent=(diff>0 ? "前回より +"+diff+" 点" : diff<0 ? "前回より "+diff+" 点" : "前回と同じ点数");
+          }else if(r.isPractice){
+            diffChip.style.display="block";
+            diffChip.className="diff-chip";
+            diffChip.textContent="練習モードの結果（記録には残らない）";
+          }else{
+            diffChip.style.display="none";
+          }
+          // 97〜99点の惜しさ
+          if(r.near){
+            nearMiss.classList.add("on");
+            nearMissBig.textContent=r.near.big;
+            nearMissSub.textContent=r.near.sub;
+            againBtn.textContent="あと少しを取り返す";
+          }else{
+            nearMiss.classList.remove("on");
+            againBtn.textContent="もう1回握る";
+          }
+          // 診断4項目
+          var prevGrip = (!r.isPractice && prevResult && prevResult!==r) ? null : null;
+          var rows=[
+            {name:"三角のキレ", score:r.shape, max:30, kind:"shape",
+             detail:"海苔は中央から "+Math.round(Math.abs(r.noriPx))+" px（満点は ±6 px以内）"},
+            {name:"握り圧の均一さ", score:r.pressure, max:30, kind:"pressure",
+             detail:"握り "+fmt2(pressMs/1000)+" 秒 ／ ベスト "+fmt2(idealMs/1000)+" 秒（"+(r.errSec>=0?"＋":"－")+fmt2(Math.abs(r.errSec))+" 秒）"},
+            {name:"具の重心バランス", score:r.balance, max:20, kind:"balance",
+             detail:"具は中央から "+Math.round(Math.abs(r.ingOff))+" px（満点は ±8 px以内）"},
+            {name:"三角整形リズム", score:r.rhythm, max:20, kind:"rhythm",
+             detail:"拍の誤差 "+r.beatErrs.map(function(b){ return fmt2(b); }).join(" / ")+" 秒（満点は全拍 ±0.05 秒以内）"}
+          ];
+          diagList.innerHTML=rows.map(function(row){
+            var frac=row.score/row.max;
+            var sc=(Math.round(row.score*10)/10);
+            var scTxt=(sc%1===0)? String(sc) : sc.toFixed(1);
+            var weakCls=(!perfect && row.kind===r.causeKind && frac<0.95) ? " weakest" : "";
+            return '<div class="diag-row'+weakCls+'"><span class="diag-name">'+row.name+(weakCls?"（次はここ）":"")+'</span>'
+              +'<span class="diag-score">'+scTxt+'<small style="font-size:11px;color:var(--ink-soft)"> / '+row.max+'点</small>'
+              +'<span class="grade '+gradeOf(frac, perfect)+'">'+gradeOf(frac, perfect)+'</span></span>'
+              +'<span class="diag-bar"><span class="diag-fill'+(frac<0.35?" low":"")+'" style="display:block;width:'+(frac*100).toFixed(1)+'%"></span></span>'
+              +'<span class="diag-comment">'+commentFor(row.kind, frac)+' ― '+row.detail+'</span></div>';
+          }).join("");
+          // 原因（1つだけ）
+          if(perfect){
+            causeBox.style.display="block";
+            causeBox.innerHTML="<b>店主より：</b>文句なしの満点。"+gu.name+"の握り、誤差は握り "+fmt2(Math.abs(r.errSec))+" 秒・海苔 "+Math.round(Math.abs(r.noriPx))+" px。全国に自慢できる出来だ。";
+          }else if(r.fail){
+            causeBox.style.display="block";
+            causeBox.innerHTML="<b>うまくいかなかった理由：</b>"+r.cause;
+          }else if(r.total>=90){
+            causeBox.style.display="block";
+            causeBox.innerHTML="<b>店主より：</b>見事な握り。今日の"+gu.name+"おにぎりは看板メニュー級だ。";
+          }else{
+            causeBox.style.display="block";
+            causeBox.innerHTML="<b>次はここ：</b>"+r.cause;
+          }
+          // 記録ボックス
+          if(r.isPractice){
+            recordBox.style.display="block";
+            recordBox.innerHTML="<b>練習モード：</b>この結果は自己ベスト・連勝・図鑑には反映されない。本番で同じ握りを再現しよう。";
+          }else{
+            var ri=rankInfo();
+            recordBox.style.display="block";
+            recordBox.innerHTML="<b>記録：</b>自己ベスト <b>"+best+"点</b>"
+              +" ／ 項目ベスト 三角 "+Math.round(itemBest.shape)+"・握り "+Math.round(itemBest.pressure)+"・重心 "+Math.round(itemBest.balance)+"・整形 "+Math.round(itemBest.rhythm)
+              +"<br>連勝 <b>"+streak+"連勝中</b>（90点以上で継続） ／ ランク <b>"+ri.cur.name+"</b>"
+              +(ri.next ? "（"+ri.next.name+"まであと "+ri.need+" 勝）" : "（最高位に到達）")
+              +"<br>失敗作図鑑 <b>"+Object.keys(zukan).length+"/6</b>"
+              +(streakBefore>=2 && r.total<90 ? "<br>連勝は "+streakBefore+" でひと区切り。いい流れだった。次の一握りから、また積み上げていこう。" : "");
+          }
+          copyBtn.innerHTML='結果をコピー<small>Xに貼れる文面をコピー</small>';
+          resultCard.classList.add("on");
+          stickyBar.classList.add("on");
+          document.body.classList.add("has-sticky");
+          againBtn.disabled=false;
+          updateStatus();
+          // 結果サウンド：項目ごとにポン→総合点で締め→称号は判子の音
+          if(perfect){ sFanfare(); }
+          else{
+            for(var si=0; si<4; si++){ (function(i){ setTimeout(function(){ sDiag(i); }, 130*(i+1)); })(si); }
+            setTimeout(function(){ sPon(); }, 620);
+            setTimeout(function(){ sStamp(); }, 800);
+            if(r.fail) setTimeout(function(){ sComical(); }, 980);
+          }
+          if(r.total>=90){
+            var nSpark= perfect ? 16 : 6;
+            for(var k=0;k<nSpark;k++){
+              var sp=document.createElement("span");
+              sp.className="sparkle"; sp.textContent= perfect ? "✦" : "✦";
+              sp.style.left=(8+Math.random()*84)+"%"; sp.style.top=(24+Math.random()*70)+"px";
+              sp.style.color="#d9a441"; sp.style.fontSize=(14+Math.random()*12)+"px";
+              sp.style.animationDelay=(k*0.08)+"s";
+              resultCard.appendChild(sp);
+              (function(el){ setTimeout(function(){ el.remove(); },2000); })(sp);
+            }
+          }
+          setTimeout(function(){ resultCard.scrollIntoView({behavior:"smooth", block:"start"}); },80);
+        }
+
+        /* ---------- 結果画像（シェアキット） ---------- */
+        function downloadResultImage(c,name){
+          var a=document.createElement("a"); a.download=name; a.href=c.toDataURL("image/png"); a.click();
+        }
+
+        function showResultImage(c, o){
+          var url;
+          try{ url=c.toDataURL("image/png"); }catch(e){ return; }
+          var old=document.getElementById("resultImgModal");
+          if(old && old.parentNode) old.parentNode.removeChild(old);
+          var wrap=document.createElement("div");
+          wrap.id="resultImgModal";
+          wrap.setAttribute("style","position:fixed;inset:0;background:rgba(5,3,20,.93);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;");
+          var img=document.createElement("img");
+          img.src=url; img.alt="結果画像";
+          img.setAttribute("style","max-width:92vw;max-height:60vh;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);-webkit-touch-callout:default !important;");
+          var note=document.createElement("p");
+          note.textContent="画像を長押しすると保存できます。そのままスクショでも残せます。";
+          note.setAttribute("style","color:#fff;font-size:15px;margin:14px 0 4px;text-align:center;line-height:1.6;");
+          var row=document.createElement("div");
+          row.setAttribute("style","display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;justify-content:center;");
+          var closeBtn=document.createElement("button");
+          closeBtn.textContent="閉じる";
+          closeBtn.setAttribute("style","padding:12px 26px;font-size:16px;border-radius:999px;border:none;background:#d9a441;color:#1b1440;font-weight:bold;cursor:pointer;");
+          closeBtn.addEventListener("click",function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); });
+          row.appendChild(closeBtn);
+          if(navigator.share){
+            var shareBtn=document.createElement("button");
+            shareBtn.textContent="共有する";
+            shareBtn.setAttribute("style","padding:12px 26px;font-size:16px;border-radius:999px;border:2px solid #d9a441;background:transparent;color:#fff;font-weight:bold;cursor:pointer;");
+            shareBtn.addEventListener("click",function(){
+              try{
+                c.toBlob(function(blob){
+                  if(!blob) return;
+                  var f=new File([blob], o.file, {type:"image/png"});
+                  if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(function(){}); }
+                  else if(navigator.share){ navigator.share({title:o.name, text:o.name}).catch(function(){}); }
+                },"image/png");
+              }catch(e){}
+            });
+            row.appendChild(shareBtn);
+          }
+          wrap.appendChild(img); wrap.appendChild(note); wrap.appendChild(row);
+          wrap.addEventListener("click",function(e){ if(e.target===wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
+          document.body.appendChild(wrap);
+        }
+
+        function saveResultImage(o){
+          try{
+            var c=document.createElement("canvas"); c.width=1080; c.height=1080;
+            var x=c.getContext("2d");
+            var g=x.createLinearGradient(0,0,0,1080); g.addColorStop(0,"#1b1440"); g.addColorStop(1,"#0d0a24");
+            x.fillStyle=g; x.fillRect(0,0,1080,1080);
+            x.strokeStyle=o.accent; x.lineWidth=10; x.strokeRect(24,24,1032,1032);
+            x.textAlign="center";
+            x.font="200px sans-serif"; x.fillText(o.emoji,540,290);
+            x.fillStyle="#ffffff"; x.font="bold 72px sans-serif"; x.fillText(o.name,540,420);
+            x.fillStyle=o.accent; x.font="bold 190px sans-serif"; x.fillText(o.big,540,640);
+            x.fillStyle="#e8e4f5";
+            var y=738;
+            for(var li=0; li<o.lines.length; li++){ if(o.lines[li]){ var fs=44; x.font=fs+"px sans-serif"; while(x.measureText(o.lines[li]).width>960 && fs>26){ fs-=2; x.font=fs+"px sans-serif"; } x.fillText(o.lines[li],540,y); y+=62; } }
+            x.fillStyle="#9a92c4"; x.font="38px sans-serif";
+            x.fillText("Gamefun @Gamefun1226",540,995);
+            showResultImage(c,o);
+          }catch(e){}
+        }
+
+        /* ---------- コピー ---------- */
+        var GAME_URL="https://gamefun1226.github.io/onigiri-game/";
+        function shareText(){
+          var r=lastResult; if(!r) return "";
+          var tail="\n\n▶︎遊ぶ："+GAME_URL+"\n@Gamefun1226\n#おにぎり職人 #ブラウザゲーム";
+          if(r.fail){
+            var stars=""; for(var i=0;i<r.rarity;i++) stars+="★";
+            return "おにぎり職人で総合"+r.total+"点…『"+r.failName+"』（失敗レア度"+stars+"）が爆誕した。\n具は「"+gu.name+"」。\nこれはリベンジ案件。"+tail;
+          }
+          if(r.total>=100){
+            var t="おにぎり職人で100点満点！\n称号『国宝級おにぎり職人』に到達した。\n具は「"+gu.name+"」、握り誤差"+fmt2(Math.abs(r.errSec))+"秒、海苔は中央から"+Math.round(Math.abs(r.noriPx))+"px。\n全国に自慢できるやつ。";
+            return t+tail;
+          }
+          if(r.near){
+            return "おにぎり職人で"+r.total+"点でした。\n"+r.near.short+"。悔しいので、もう1回握ります。\n具は「"+gu.name+"」。"+tail;
+          }
+          if(r.total>=90) return "おにぎり職人で総合"+r.total+"点、称号『名人』を取った！\n具は「"+gu.name+"」。\n現在"+streak+"連勝中、あと少しで100点が見えてきた。"+tail;
+          if(r.total>=75) return "おにぎり職人で総合"+r.total+"点、称号『職人』！\n具は「"+gu.name+"」。\nベストの握りは具ごとに固定だから、体で覚えて攻略中。"+tail;
+          return "おにぎり職人で総合"+r.total+"点、称号『"+r.title+"』だった。\n具は「"+gu.name+"」。\n握り誤差は"+fmt2(Math.abs(r.errSec))+"秒。感覚、つかめてきた。"+tail;
+        }
+        copyBtn.addEventListener("click", function(){
+          var text=shareText();
+          function done(){
+            copyBtn.innerHTML='コピーしました ✓<small>Xに貼り付けて投稿してね</small>';
+            setTimeout(function(){ copyBtn.innerHTML='結果をコピー<small>Xに貼れる文面をコピー</small>'; },2400);
+          }
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+            navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+          }else{ fallback(); }
+          function fallback(){
+            var ta=document.createElement("textarea");
+            ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+            document.body.appendChild(ta); ta.select();
+            try{ document.execCommand("copy"); }catch(e){}
+            document.body.removeChild(ta); done();
+          }
+        });
+        againBtn.addEventListener("click", function(){
+          if(againBtn.disabled) return;
+          againBtn.disabled=true; // 二重起動防止
+          skipFanfare();
+          startRound();
+          window.scrollTo({top:0,behavior:"smooth"});
+        });
+        shareXBtn.addEventListener("click", function(){
+          trackGC("share-x", "Xで共有");
+          var text=shareText(); if(!text) return;
+          window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text), "_blank", "noopener");
+        });
+        imgBtn.addEventListener("click", function(){
+          trackGC("share-image", "結果画像");
+          var r=lastResult; if(!r) return;
+          var lines=["称号『"+r.title+"』","具は「"+gu.name+"」"];
+          if(r.fail) lines.push("失敗作『"+r.failName+"』が爆誕");
+          else if(r.near) lines.push(r.near.short);
+          saveResultImage({emoji:"🍙", name:"おにぎり職人", big:r.total+"点", lines:lines, accent:"#d9a441", file:"onigiri-result.png"});
+        });
+        if(followResultBtn) followResultBtn.addEventListener("click", function(){ trackGC("follow-result", "フォロー（結果画面）"); });
+        if(followTitleLink) followTitleLink.addEventListener("click", function(){ trackGC("follow-title", "フォロー（タイトル画面）"); });
+        if(followFooterBtn) followFooterBtn.addEventListener("click", function(){ trackGC("follow-footer", "フォロー（最下部）"); });
+        var crossKagamiLinks=document.querySelectorAll(".cross-kagami");
+        for(var ck=0; ck<crossKagamiLinks.length; ck++){
+          crossKagamiLinks[ck].addEventListener("click", function(){ trackGC("cross-to-kagami", "回遊：鏡餅職人へ"); });
+        }
+        var crossHanabiLinks=document.querySelectorAll(".cross-hanabi");
+        for(var ch=0; ch<crossHanabiLinks.length; ch++){
+          crossHanabiLinks[ch].addEventListener("click", function(){ trackGC("cross-to-hanabi", "回遊：花火職人へ"); });
+        }
+        var crossOsaisenLinks=document.querySelectorAll(".cross-osaisen");
+        for(var co=0; co<crossOsaisenLinks.length; co++){
+          crossOsaisenLinks[co].addEventListener("click", function(){ trackGC("cross-to-osaisen", "回遊：お賽銭職人へ"); });
+        }
+        linkZukan.addEventListener("click", function(){
+          var z=$("zukanSection");
+          if(z) z.scrollIntoView({behavior:"smooth", block:"start"});
+        });
+        linkPractice.addEventListener("click", function(){
+          if(mode!=="practice"){ setMode("practice"); }
+          else{ trackGC("practice-start", "練習モード開始"); startRound(); }
+          window.scrollTo({top:0,behavior:"smooth"});
+        });
+        /* ---------- モード切替 ---------- */
+        function setMode(m){
+          if(m===mode) return;
+          if(phase==="gripping"||phase==="nori"||phase==="rhythm") return;
+          mode=m;
+          if(mode==="practice") trackGC("practice-start", "練習モード開始");
+          modeChallengeBtn.classList.toggle("active", mode==="challenge");
+          modePracticeBtn.classList.toggle("active", mode==="practice");
+          startRound();
+        }
+        modeChallengeBtn.addEventListener("click", function(){ setMode("challenge"); });
+        modePracticeBtn.addEventListener("click", function(){ setMode("practice"); });
+
+        /* ---------- 入力（専用ボタン上でのみ反応。ステージ／画面タップでは何も起きない） ---------- */
+        mainBtn.addEventListener("pointerdown", function(e){
+          ensureAudio();
+          if(phase==="ready"){ beginGrip(e); }
+          else if(phase==="nori"){ e.preventDefault(); stopNori(); }
+          else if(phase==="rhythm"){ e.preventDefault(); rhythmTap(); }
+        });
+        // 握りの終了だけは、ボタンを押したまま指が少しずれても離した時点で確定する
+        window.addEventListener("pointerup", function(){
+          if(phase==="gripping"){ endGrip(); }
+        });
+        window.addEventListener("pointercancel", function(){
+          if(phase==="gripping"){ endGrip(); }
+        });
+        mainBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+        mainBtn.addEventListener("keydown", function(e){
+          if(e.code==="Space"||e.code==="Enter"){
+            if(e.repeat) return;
+            ensureAudio();
+            if(phase==="ready"){ e.preventDefault(); beginGrip(e); }
+            else if(phase==="nori"){ e.preventDefault(); stopNori(); }
+            else if(phase==="rhythm"){ e.preventDefault(); rhythmTap(); }
+          }
+        });
+        mainBtn.addEventListener("keyup", function(e){
+          if((e.code==="Space"||e.code==="Enter")&&phase==="gripping"){ endGrip(); }
+        });
+
+        startRound();
+      })();
+    </script>
+    <script data-goatcounter="https://onigiri-game.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>
